@@ -36,11 +36,11 @@ Los productos, canales y exclusiones (Lync; en 365 también Groove y OneDrive) s
 1. Revisa Windows 10/11, al menos 10 GB libres y conexión con Microsoft.
 2. Crea un punto de restauración (si Windows lo permite; si no, sigue igual).
 3. Descarga la Herramienta de implementación de Office desde `officecdn.microsoft.com` y **verifica su firma digital de Microsoft**.
-4. Cierra Word, Excel, etc., retira claves anteriores y servidores KMS (`ospp.vbs /unpkey`, `/remhst`).
+4. Cierra Word, Excel, etc., retira claves anteriores y servidores KMS (`ospp.vbs /unpkey`, `/remhst`) y quita los restos de activadores no oficiales (ver «Office pirateado» más abajo).
 5. Si hay otro Office Click-to-Run, lo desinstala en silencio (`Remove All`) y lo verifica; las versiones MSI antiguas se quitan con `RemoveMSI`.
 6. Instala el producto con la ventana de progreso de Microsoft y verifica que quedó instalado.
 
-Microsoft 365: si ya está instalado (cualquier edición), no se toca nada y se pasa directo al tutorial. Mientras se instala, el cliente puede avanzar en la parte del tutorial que no necesita Word (portal, contraseña, Authenticator).
+Microsoft 365: si ya está instalado (cualquier edición) y no hay activadores no oficiales, no se toca nada y se pasa directo al tutorial. Si está activado con un activador, se reinstala desde cero y se limpia. Mientras se instala, el cliente puede avanzar en la parte del tutorial que no necesita Word (portal, contraseña, Authenticator).
 
 ### Activación asistida (2021/2024)
 
@@ -59,6 +59,17 @@ El código se valida mientras se escribe con `getcid.safe-tech.cl/check-code` y 
 ### Tutorial de Microsoft 365
 
 Once pasos con voz de SafeBOT e imágenes de cada pantalla (se amplían con un clic): avisos y garantía, portal de Microsoft 365 en ventana privada, cambio de la contraseña temporal, Microsoft Authenticator (instalar, código QR y aprobación de prueba), inicio de sesión en Word con «No, solo esta aplicación» y comprobación de la licencia. Si la cuenta ya se configuró en otro computador, «Ya configuré mi cuenta» va directo a Word. Los pasos que no necesitan Word se pueden hacer mientras Office se instala.
+
+### Office pirateado (activadores no oficiales)
+
+Desinstalar Office no quita los activadores: el hook Ohook (`sppc.dll` en `Microsoft Office\root\vfs\System`) queda en la carpeta y haría pasar por activado al Office nuevo, y los activadores KMS dejan tareas, servicios y el servidor KMS configurado. Antes de instalar, y en la desinstalación profunda, el instalador busca y quita solo estas piezas conocidas:
+
+- Ohook: `sppc.dll` y `sppcs.dll` en `root\vfs\System` y `root\vfs\SystemX86` de Office.
+- Servidor KMS de Office (`KeyManagementServiceName` en `OfficeSoftwareProtectionPlatform`).
+- KMS_VL_ALL: `SppExtComObjHook.dll`, el enganche en *Image File Execution Options* (`SppExtComObj.exe`, `osppsvc.exe`, solo si `VerifierDlls` lo nombra) y la tarea `\Microsoft\Windows\SoftwareProtectionPlatform\SvcTrigger`.
+- KMSpico, KMSAuto y el KMS en línea de MAS: sus carpetas, tareas programadas y servicios.
+
+Si encuentra algo, la pantalla de confirmación lo dice. Si el activador era de los que también activan Windows, avisa que Windows podría dejar de estar activado más adelante. En Microsoft 365 ya instalado con activador, en vez de ir directo al tutorial ofrece «Limpiar y reinstalar». Cada pieza quitada aparece en «Ver detalle».
 
 ### Desinstalación profunda
 
@@ -137,7 +148,7 @@ Para publicar una versión: subir `Version` en `office.ps1` y anotarla en `CHANG
 
 ## Versión
 
-Versión actual: **1.7.0**. El historial completo está en [`CHANGELOG.md`](CHANGELOG.md).
+Versión actual: **1.8.0**. El historial completo está en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 

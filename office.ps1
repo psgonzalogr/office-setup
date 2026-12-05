@@ -15,7 +15,7 @@
 $StBranch = 'main'
 if ($env:SAFETECH_OFFICE_BRANCH -match '^[A-Za-z0-9._-]+$') { $StBranch = $env:SAFETECH_OFFICE_BRANCH }
 $StConfig = @{
-    Version     = '1.7.0'
+    Version     = '1.8.0'
     Repo        = 'psgonzalogr/office-setup'
     ScriptUrl   = "https://raw.githubusercontent.com/psgonzalogr/office-setup/$StBranch/office.ps1"
     RawBase     = "https://raw.githubusercontent.com/psgonzalogr/office-setup/$StBranch"
@@ -837,6 +837,132 @@ function Clear-StOfficeLicenses {
     [void](Invoke-StOspp -Arguments @('/remhst') -OsppPath $ospp)
 }
 
+# ----- Restos de activadores no oficiales ----------------------------------------------------
+# Office "crackeado" deja piezas que la desinstalación de Microsoft no quita: el hook Ohook (sppc.dll
+# dentro de la carpeta de Office, que haría pasar por activado al Office nuevo), el servidor KMS falso
+# y las tareas, servicios y carpetas de KMS_VL_ALL, KMSpico, KMSAuto y el KMS en línea de MAS.
+# Solo se buscan rutas y nombres exactos de esos programas; nada propio de Windows.
+
+$StActivatorTaskPattern = '(?i)kmspico|autopico|kmsauto|kms_vl|kmseldi|online_kms|^Activation-(Renewal|Run_Once)$'
+
+function Get-StActivatorTraces {
+    param(
+        [string[]]$ProgramFilesDirs = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:ProgramW6432),
+        [string]$ProgramDataDir = $env:ProgramData,
+        [string]$WindowsDir = $env:windir,
+        [switch]$FilesOnly
+    )
+    $list = New-Object System.Collections.Generic.List[object]
+    $seen = New-Object System.Collections.Generic.List[string]
+    $add = {
+        param($type, $target, $label, $tool)
+        $id = "$type|$target"
+        if ($seen.Contains($id)) { return }
+        $seen.Add($id)
+        $list.Add([pscustomobject]@{ Type = $type; Target = $target; Label = $label; Tool = $tool })
+    }
+
+    foreach ($pf in @($ProgramFilesDirs | Where-Object { $_ })) {
+        foreach ($sub in @('root\vfs\System', 'root\vfs\SystemX86')) {
+            foreach ($f in @('sppc.dll', 'sppcs.dll')) {
+                $p = Join-Path $pf "Microsoft Office\$sub\$f"
+                if (Test-Path -LiteralPath $p) { & $add 'file' $p "Archivo del activador Ohook: $p" 'Ohook' }
+            }
+        }
+        $p = Join-Path $pf 'KMSpico'
+        if (Test-Path -LiteralPath $p) { & $add 'dir' $p "Carpeta de KMSpico: $p" 'KMSpico' }
+    }
+    if ($ProgramDataDir) {
+        foreach ($n in @('KMSAutoS', 'KMSAuto', 'Online_KMS_Activation')) {
+            $p = Join-Path $ProgramDataDir $n
+            $tool = $(if ($n -like 'KMSAuto*') { 'KMSAuto' } else { 'KMS en línea' })
+            if (Test-Path -LiteralPath $p) { & $add 'dir' $p "Carpeta del activador ${tool}: $p" $tool }
+        }
+    }
+    if ($WindowsDir) {
+        foreach ($p in @((Join-Path $WindowsDir 'SppExtComObjHook.dll'), (Join-Path $WindowsDir 'System32\SppExtComObjHook.dll'))) {
+            if (Test-Path -LiteralPath $p) { & $add 'file' $p "Archivo del activador KMS_VL_ALL: $p" 'KMS_VL_ALL' }
+        }
+    }
+    if ($FilesOnly) { return $list.ToArray() }
+
+    # Servidor KMS configurado para Office (lo deja cualquier activador KMS).
+    $sppKey = 'HKLM:\SOFTWARE\Microsoft\OfficeSoftwareProtectionPlatform'
+    try {
+        $v = Get-ItemProperty -LiteralPath $sppKey -ErrorAction Stop
+        if ($v.PSObject.Properties['KeyManagementServiceName'] -and "$($v.KeyManagementServiceName)".Trim()) {
+            & $add 'kms' $sppKey ("Servidor KMS para Office: {0}" -f "$($v.KeyManagementServiceName)".Trim()) 'KMS'
+        }
+    } catch { }
+
+    # KMS_VL_ALL: enganche en la activación de Windows (Image File Execution Options con VerifierDlls).
+    foreach ($exe in @('SppExtComObj.exe', 'osppsvc.exe')) {
+        $k = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$exe"
+        try {
+            $v = Get-ItemProperty -LiteralPath $k -ErrorAction Stop
+            if ($v.PSObject.Properties['VerifierDlls'] -and "$($v.VerifierDlls)" -match '(?i)SppExtComObjHook') {
+                & $add 'key' $k "Enganche del activador KMS_VL_ALL en $exe" 'KMS_VL_ALL'
+            }
+        } catch { }
+    }
+
+    try {
+        foreach ($t in @(Get-ScheduledTask -ErrorAction Stop)) {
+            $full = "$($t.TaskPath)$($t.TaskName)"
+            if ($t.TaskName -match $StActivatorTaskPattern -or $full -eq '\Microsoft\Windows\SoftwareProtectionPlatform\SvcTrigger') {
+                & $add 'task' $full "Tarea programada del activador: $full" 'Activador KMS'
+            }
+        }
+    } catch { Write-StLog "Tareas de activadores: $($_.Exception.Message)" }
+
+    try {
+        foreach ($s in @(Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '(?i)kmseldi|kmspico|autopico|kmsauto' })) {
+            & $add 'service' $s.Name "Servicio del activador: $($s.Name)" 'Activador KMS'
+        }
+    } catch { Write-StLog "Servicios de activadores: $($_.Exception.Message)" }
+    return $list.ToArray()
+}
+
+function Test-StActivatorAlsoWindows {
+    # Estos activadores suelen activar también Windows: al quitarlos, Windows puede perder la activación.
+    param($Traces)
+    return [bool](@($Traces | Where-Object { $_.Tool -in @('KMS_VL_ALL', 'KMSpico', 'KMSAuto', 'KMS en línea', 'Activador KMS') }).Count)
+}
+
+function Remove-StActivatorTraces {
+    param($Traces)
+    $n = 0
+    foreach ($t in @($Traces)) {
+        try {
+            switch ($t.Type) {
+                'file' { Remove-Item -LiteralPath $t.Target -Force -ErrorAction Stop }
+                'dir' { Remove-Item -LiteralPath $t.Target -Recurse -Force -ErrorAction Stop }
+                'key' { Remove-Item -LiteralPath $t.Target -Recurse -Force -ErrorAction Stop }
+                'kms' {
+                    foreach ($name in @('KeyManagementServiceName', 'KeyManagementServicePort')) {
+                        Remove-ItemProperty -LiteralPath $t.Target -Name $name -ErrorAction SilentlyContinue
+                    }
+                }
+                'task' {
+                    $i = $t.Target.LastIndexOf('\')
+                    Unregister-ScheduledTask -TaskPath $t.Target.Substring(0, $i + 1) -TaskName $t.Target.Substring($i + 1) -Confirm:$false -ErrorAction Stop
+                }
+                'service' {
+                    try { Stop-Service -Name $t.Target -Force -ErrorAction Stop } catch { }
+                    $p = Start-Process -FilePath 'sc.exe' -ArgumentList "delete `"$($t.Target)`"" -Wait -PassThru -WindowStyle Hidden
+                    if ($p.ExitCode -ne 0) { throw "sc.exe delete terminó con código $($p.ExitCode)" }
+                }
+            }
+            Add-StDetail "Quitado: $($t.Label)"
+            $n++
+        } catch {
+            Add-StDetail "No se pudo quitar (se intenta de nuevo al reiniciar y volver a ejecutar): $($t.Label)"
+            Write-StLog "  detalle: $($_.Exception.Message)"
+        }
+    }
+    return $n
+}
+
 # ----- Instalacion completa (segundo plano) ------------------------------------------------
 function Invoke-StInstall {
     param([Parameter(Mandatory)][string]$ProductId, [Parameter(Mandatory)][string]$WorkDir)
@@ -867,6 +993,12 @@ function Invoke-StInstall {
         Set-StStep 'clean' 'running' 'Retirando claves y configuraciones de activación anteriores...'
         Clear-StOfficeLicenses
     }
+    $traces = @(Get-StActivatorTraces)
+    if ($traces.Count -gt 0) {
+        Write-StLog ("Activadores no oficiales encontrados: " + (@($traces | ForEach-Object { $_.Label }) -join ' | '))
+        Set-StStep 'clean' 'running' 'Quitando restos de activadores no oficiales...'
+        [void](Remove-StActivatorTraces $traces)
+    }
     Set-StStep 'clean' 'done'
 
     if ($state.C2RIds.Count -gt 0) {
@@ -885,6 +1017,9 @@ function Invoke-StInstall {
         }
         Stop-StOfficeApps
         Clear-StOfficeLicenses
+        # La herramienta de Microsoft solo borra sus propios archivos: un sppc.dll de Ohook puede quedar.
+        $left = @(Get-StActivatorTraces -FilesOnly)
+        if ($left.Count -gt 0) { [void](Remove-StActivatorTraces $left) }
         Set-StStep 'remove' 'done'
     } elseif ($state.MsiNames.Count -gt 0) {
         Set-StStep 'remove' 'done' 'La versión anterior se quitará durante la instalación.'
@@ -1148,6 +1283,11 @@ function Invoke-StDeepUninstall {
     try { $tasks = @(Get-ScheduledTask -ErrorAction Stop | Where-Object { $_.TaskPath -like '\Microsoft\Office\*' }) } catch { Write-StLog "Tareas: $($_.Exception.Message)" }
     foreach ($task in $tasks) {
         try { Unregister-ScheduledTask -TaskName $task.TaskName -TaskPath $task.TaskPath -Confirm:$false -ErrorAction Stop; Add-StDetail "Tarea programada borrada: $($task.TaskPath)$($task.TaskName)" } catch { }
+    }
+    $traces = @(Get-StActivatorTraces)
+    if ($traces.Count -gt 0) {
+        Write-StLog ("Activadores no oficiales encontrados: " + (@($traces | ForEach-Object { $_.Label }) -join ' | '))
+        [void](Remove-StActivatorTraces $traces)
     }
     $officeDirs = @($targets.Dirs | Where-Object { $_ -match '\\Microsoft Office$' })
     $n = Remove-StOfficeShortcuts -OfficeDirs $officeDirs
@@ -3782,8 +3922,13 @@ function Show-StConfirmPage {
         $ui.TxtDetected.Text = $text
     }
 
+    $traces = @()
+    try { $traces = @(Get-StActivatorTraces) } catch { Write-StLog "Revisión de activadores: $($_.Exception.Message)" }
+    $St.ActivatorTraces = $traces
+    $hasCrack = $traces.Count -gt 0
+
     $items = New-Object System.Collections.Generic.List[string]
-    if ($p.Id -eq '365' -and $same) {
+    if ($p.Id -eq '365' -and $same -and -not $hasCrack) {
         & $setDetected 'ok' 'Microsoft 365 ya está instalado' 'No necesitas reinstalarlo. Solo falta conectar la cuenta que te entregó SafeTech.'
         $ui.TxtConfirmTitle.Text = 'Microsoft 365 ya está en tu equipo'
         $ui.TxtConfirmLead.Text = 'Puede ser una edición Personal, Familia, Empresa o Educación. Funciona con la cuenta entregada por SafeTech.'
@@ -3796,7 +3941,12 @@ function Show-StConfirmPage {
         $ui.TxtConfirmStart.Text = 'Ir al tutorial de la cuenta'
         $St.ConfirmAction = 'tutorial'
     } else {
-        if ($same) {
+        if ($p.Id -eq '365' -and $same) {
+            # Microsoft 365 activado con un programa no oficial: se reinstala limpio para que use la cuenta.
+            & $setDetected 'warn' 'Encontramos un activador no oficial' 'Tu Microsoft 365 está activado con un programa no oficial. Para que funcione con la cuenta de SafeTech, lo reinstalaremos desde cero y quitaremos ese programa.'
+            $ui.TxtConfirmTitle.Text = 'Vamos a dejar tu Office limpio'
+            $ui.TxtConfirmStart.Text = 'Limpiar y reinstalar'
+        } elseif ($same) {
             & $setDetected 'info' "$($p.Name) ya está instalado" "Puedes solo activarlo (más rápido) o reinstalarlo desde cero si tienes problemas con él."
             if ($p.NeedsKey) { $ui.BtnConfirmAlt.Visibility = 'Visible'; Set-StBtn $ui.BtnConfirmAlt 0xE8D7 'Solo activar (recomendado)' }
             $ui.TxtConfirmStart.Text = 'Reinstalar desde cero'
@@ -3815,6 +3965,12 @@ function Show-StConfirmPage {
         }
         if ($p.Id -eq '365' -and $state.HasAny) {
             $items.Add('E77B|Si usabas otra cuenta en Office, puede que tengas que volver a elegirla después.')
+        }
+        if ($hasCrack) {
+            $items.Add('E7BA|También quitaremos el **activador no oficial** que encontramos en este computador.')
+            if (Test-StActivatorAlsoWindows $traces) {
+                $items.Add('E7BA|Ese programa suele activar también Windows: **Windows podría dejar de estar activado** más adelante. En SafeTech tenemos licencias originales de Windows.')
+            }
         }
     }
 
@@ -4308,12 +4464,16 @@ function Start-StActivateOnly {
 
 # ----- Flujo: desinstalación profunda --------------------------------------------------------------
 function Show-StUninstallConfirm {
-    param([string]$Found)
+    param([string]$Found, $Traces)
     $intro = $(if ($Found) { "Encontramos: $Found." } else { 'No vemos Office instalado, pero igual limpiaremos lo que haya quedado de instalaciones anteriores.' })
+    if (@($Traces).Count -gt 0) {
+        $intro += ' También encontramos un activador no oficial y lo quitaremos.'
+        if (Test-StActivatorAlsoWindows $Traces) { $intro += ' Ese programa suele activar también Windows: Windows podría dejar de estar activado más adelante.' }
+    }
     $panel = New-StXamlElement @'
 <StackPanel Margin="0,4,0,0">
   <TextBlock Foreground="#DBE5F1" FontSize="17" FontWeight="SemiBold" Text="Se borra:"/>
-  <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="Word, Excel, PowerPoint, Outlook y todos los programas de Office (cualquier versión), sus licencias y claves, las cuentas conectadas a Office, y las carpetas, tareas y registros que quedan."/>
+  <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="Word, Excel, PowerPoint, Outlook y todos los programas de Office (cualquier versión), sus licencias y claves, las cuentas conectadas a Office, las carpetas, tareas y registros que quedan, y los restos de activadores no oficiales (KMS, Ohook, KMSpico), si los hay."/>
   <TextBlock Foreground="#6EE7B7" FontSize="17" FontWeight="SemiBold" Text="No se toca:"/>
   <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,0" Text="Tus documentos, fotos y correos guardados, ni tus firmas, plantillas y diccionario de Office. Tampoco OneDrive ni Teams."/>
 </StackPanel>
@@ -4335,7 +4495,9 @@ function Set-StUninstallDone {
 
 function Start-StDeepUninstall {
     $state = Get-StOfficeState
-    $choice = Show-StUninstallConfirm -Found (@($state.Friendly) -join ', ')
+    $traces = @()
+    try { $traces = @(Get-StActivatorTraces) } catch { }
+    $choice = Show-StUninstallConfirm -Found (@($state.Friendly) -join ', ') -Traces $traces
     if ($choice -ne 'Sí, desinstalar todo') { return }
 
     Initialize-StLogs
@@ -5303,6 +5465,7 @@ if ($StMode -eq 'demo') {
         }
     }
     function Test-StM365License { return $true }
+    function Get-StActivatorTraces { return @() }
     function Open-StWord { [void](Show-StDialog -Kind 'info' -Kicker 'Modo demostración' -Title 'Aquí se abriría Word' -Message 'En la app real se abre Word para iniciar sesión o comprobar la licencia.' -Buttons @('Entendido')); return $true }
     function Restart-StComputer { [void](Show-StDialog -Kind 'info' -Kicker 'Modo demostración' -Title 'Aquí se reiniciaría el computador' -Message 'En la app real, Windows se reinicia en 5 segundos.' -Buttons @('Entendido')) }
     $St.UI.DemoBadge.Visibility = 'Visible'

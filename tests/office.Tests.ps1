@@ -238,6 +238,58 @@ Describe 'Detección en este equipo' {
     }
 }
 
+Describe 'Restos de activadores no oficiales' {
+    BeforeEach {
+        $pf = Join-Path $TestDrive 'pf'
+        $pd = Join-Path $TestDrive 'pd'
+        $win = Join-Path $TestDrive 'win'
+        foreach ($d in @("$pf\Microsoft Office\root\vfs\System", "$pf\Microsoft Office\root\Office16", $pd, $win)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
+    }
+    AfterEach { Remove-Item -LiteralPath (Join-Path $TestDrive 'pf'), (Join-Path $TestDrive 'pd'), (Join-Path $TestDrive 'win') -Recurse -Force -ErrorAction SilentlyContinue }
+
+    It 'No encuentra nada en un Office limpio' {
+        Set-Content -LiteralPath "$pf\Microsoft Office\root\Office16\WINWORD.EXE" -Value 'x'
+        @(Get-StActivatorTraces -ProgramFilesDirs @($pf) -ProgramDataDir $pd -WindowsDir $win -FilesOnly).Count | Should -Be 0
+    }
+    It 'Encuentra Ohook dentro de la carpeta de Office' {
+        Set-Content -LiteralPath "$pf\Microsoft Office\root\vfs\System\sppc.dll" -Value 'x'
+        Set-Content -LiteralPath "$pf\Microsoft Office\root\vfs\System\sppcs.dll" -Value 'x'
+        $t = @(Get-StActivatorTraces -ProgramFilesDirs @($pf) -ProgramDataDir $pd -WindowsDir $win -FilesOnly)
+        $t.Count | Should -Be 2
+        @($t | Where-Object { $_.Tool -eq 'Ohook' }).Count | Should -Be 2
+        Test-StActivatorAlsoWindows $t | Should -BeFalse
+    }
+    It 'Encuentra KMSpico, KMSAuto, el KMS en línea y KMS_VL_ALL y avisa por Windows' {
+        New-Item -ItemType Directory -Path "$pf\KMSpico", "$pd\KMSAutoS", "$pd\Online_KMS_Activation" -Force | Out-Null
+        Set-Content -LiteralPath "$win\SppExtComObjHook.dll" -Value 'x'
+        $t = @(Get-StActivatorTraces -ProgramFilesDirs @($pf) -ProgramDataDir $pd -WindowsDir $win -FilesOnly)
+        $t.Count | Should -Be 4
+        Test-StActivatorAlsoWindows $t | Should -BeTrue
+    }
+    It 'No repite la misma ruta' {
+        Set-Content -LiteralPath "$pf\Microsoft Office\root\vfs\System\sppc.dll" -Value 'x'
+        @(Get-StActivatorTraces -ProgramFilesDirs @($pf, $pf) -ProgramDataDir $pd -WindowsDir $win -FilesOnly).Count | Should -Be 1
+    }
+    It 'Quita los archivos y carpetas encontrados sin tocar Office' {
+        Set-Content -LiteralPath "$pf\Microsoft Office\root\Office16\WINWORD.EXE" -Value 'x'
+        Set-Content -LiteralPath "$pf\Microsoft Office\root\vfs\System\sppc.dll" -Value 'x'
+        New-Item -ItemType Directory -Path "$pd\KMSAutoS\bin" -Force | Out-Null
+        $t = @(Get-StActivatorTraces -ProgramFilesDirs @($pf) -ProgramDataDir $pd -WindowsDir $win -FilesOnly)
+        Remove-StActivatorTraces $t | Should -Be 2
+        Test-Path -LiteralPath "$pf\Microsoft Office\root\vfs\System\sppc.dll" | Should -BeFalse
+        Test-Path -LiteralPath "$pd\KMSAutoS" | Should -BeFalse
+        Test-Path -LiteralPath "$pf\Microsoft Office\root\Office16\WINWORD.EXE" | Should -BeTrue
+        @(Get-StActivatorTraces -ProgramFilesDirs @($pf) -ProgramDataDir $pd -WindowsDir $win -FilesOnly).Count | Should -Be 0
+    }
+    It 'La revisión completa del equipo no falla' {
+        { Get-StActivatorTraces } | Should -Not -Throw
+    }
+    It 'El patrón de tareas reconoce los activadores y no las tareas de Windows' {
+        foreach ($n in @('AutoPico Daily Restart', 'KMSAutoNet', 'Online_KMS_Activation_Script-Renewal', 'Activation-Renewal', 'Activation-Run_Once')) { $n | Should -Match $StActivatorTaskPattern }
+        foreach ($n in @('SvcRestartTask', 'SvcRestartTaskLogon', 'Office Automatic Updates 2.0', 'Scheduled Start')) { $n | Should -Not -Match $StActivatorTaskPattern }
+    }
+}
+
 Describe 'Motor dentro de una tarea en segundo plano (como en la app)' {
     BeforeAll {
         $script:fakeOspp = @'
