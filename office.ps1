@@ -2859,7 +2859,7 @@ function Show-StPage {
     Invoke-StBotAction -Action $(if ($Name -eq 'Done') { 'happy' } else { 'normal' })
     Update-StGuide -Page $Name
     if ($Name -eq 'Data') { Invoke-StCue 'datos' }
-    if ($Name -eq 'Confirm') { Invoke-StCue $(if ($St.ConfirmAction -eq 'tutorial') { 'confirmar-365' } else { 'confirmar' }) }
+    if ($Name -eq 'Confirm') { Invoke-StCue $(if ($St.ConfirmAction -eq 'tutorial') { 'confirmar-365' } elseif ($St.CrackedM365) { 'activador' } else { 'confirmar' }) }
     $St.UI.GuideBar.Visibility = $(if ($Name -eq 'Tutorial') { 'Collapsed' } else { 'Visible' })
     if ($St.NoAnim) { $el.Opacity = 1; return }
     $tt = New-Object System.Windows.Media.TranslateTransform 0, 18
@@ -2975,6 +2975,7 @@ $StCues = @{
     'datos'         = @{ Voice = 'datos' }
     'confirmar'     = @{ Voice = 'confirmar' }
     'confirmar-365' = @{ Voice = 'confirmar-365' }
+    'activador'     = @{ Sound = 'aviso'; Voice = 'activador'; Bot = 'nod' }
     'otro-pc'       = @{ Voice = 'otro-pc' }
     'instalando'    = @{ Voice = 'instalando' }
     'instalado'     = @{ Sound = 'exito'; Voice = 'instalado'; Bot = 'jump' }
@@ -2990,7 +2991,7 @@ $StCues = @{
     'desinstalado'  = @{ Sound = 'exito'; Voice = 'desinstalado'; Bot = 'jump' }
 }
 # Al cambiar los audios, subir la carpeta (v3, v4...): los equipos guardan los anteriores en caché.
-$StVoiceDir = 'assets/voz/v6'
+$StVoiceDir = 'assets/voz/v7'
 
 function Get-StCueAssets {
     $list = @('assets/sonidos/aviso.wav', 'assets/sonidos/exito.wav', 'assets/sonidos/logro.wav', 'assets/sonidos/error.wav')
@@ -3926,6 +3927,7 @@ function Show-StConfirmPage {
     try { $traces = @(Get-StActivatorTraces) } catch { Write-StLog "Revisión de activadores: $($_.Exception.Message)" }
     $St.ActivatorTraces = $traces
     $hasCrack = $traces.Count -gt 0
+    $St.CrackedM365 = ($p.Id -eq '365' -and $same -and $hasCrack)
 
     $items = New-Object System.Collections.Generic.List[string]
     if ($p.Id -eq '365' -and $same -and -not $hasCrack) {

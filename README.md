@@ -107,7 +107,7 @@ Todo está en un solo archivo, [`office.ps1`](office.ps1) (Windows PowerShell 5.
 - **Arranque**: si no es administrador o no es la ventana propia, se relanza elevado (`-Verb RunAs`), oculto y en STA, descargando el script de nuevo en UTF-8.
 - **Motor** (`$StEngine`): detección, ODT, OSPP, API. Se carga en la interfaz y en cada tarea en segundo plano (runspaces), así la ventana nunca se congela.
 - **Interfaz**: XAML con los colores del modo oscuro de la guía de diseño de SafeTech (`#09111F`, superficies `#111C2F`/`#17243A`, rojo `#DC2626 → #991B1B`, textos `#F8FAFC`/`#AEBDD0`).
-- **Recursos** en [`assets/`](assets/): logo e ícono, imágenes del tutorial (`tutorial/v2`, ilustraciones con una cuenta de ejemplo), sonidos de aviso (`sonidos`) y voces de SafeBOT (`voz/v6`, voz «Zabra» de ElevenLabs, niveladas a −14,5 LUFS). Se descargan del repositorio al abrir la app y quedan en caché; al regrabar voces o rehacer imágenes se sube la carpeta (`v6` → `v7`) para que los equipos no usen las antiguas.
+- **Recursos** en [`assets/`](assets/): logo e ícono, imágenes del tutorial (`tutorial/v2`, ilustraciones con una cuenta de ejemplo), sonidos de aviso (`sonidos`) y voces de SafeBOT (`voz/v7`, voz «Zabra» de ElevenLabs, niveladas a −14,5 LUFS). Se descargan del repositorio al abrir la app y quedan en caché; al regrabar voces o rehacer imágenes se sube la carpeta (`v6` → `v7`) para que los equipos no usen las antiguas.
 
 ### Estructura del repositorio
 
