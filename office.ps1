@@ -3304,7 +3304,7 @@ $StViewerXaml = @'
           <Border MinWidth="76" VerticalAlignment="Center"><TextBlock x:Name="TxtZoom" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" Text="100 %"/></Border>
           <Button x:Name="BtnIn" Style="{StaticResource BtnSoft}" MinWidth="56" Margin="8,0,8,0" ToolTip="Acercar"/>
           <Button x:Name="BtnFit" Style="{StaticResource BtnSoft}" Margin="0,0,8,0"/>
-          <Button x:Name="BtnCloseView" Style="{StaticResource BtnPrimary}"/>
+          <Button x:Name="BtnCloseView" Style="{StaticResource BtnSoft}"/>
         </StackPanel>
       </Grid>
     </Border>
