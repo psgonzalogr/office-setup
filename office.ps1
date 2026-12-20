@@ -2077,7 +2077,7 @@ $StWindowXaml = @'
               <Button x:Name="BtnPick2024" Style="{StaticResource Ticket}" Margin="0,0,12,0" Height="256" AutomationProperties.Name="Instalar Office 2024">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
+                  <Border CornerRadius="14" Margin="10" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                       <TextBlock Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                       <TextBlock Text="2024" Foreground="#1D1D1F" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -2108,7 +2108,7 @@ $StWindowXaml = @'
               <Button x:Name="BtnPick2021" Style="{StaticResource Ticket}" Margin="6,0,6,0" Height="256" AutomationProperties.Name="Instalar Office 2021">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
+                  <Border CornerRadius="14" Margin="10" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                       <TextBlock Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                       <TextBlock Text="2021" Foreground="#1D1D1F" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -2139,7 +2139,7 @@ $StWindowXaml = @'
               <Button x:Name="BtnPick365" Style="{StaticResource Ticket}" Margin="12,0,0,0" Height="256" AutomationProperties.Name="Instalar Microsoft 365">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
+                  <Border CornerRadius="14" Margin="10" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                       <TextBlock Text="Microsoft" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                       <TextBlock Text="365" Foreground="#1D1D1F" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -2209,7 +2209,7 @@ $StWindowXaml = @'
           <Border MaxWidth="940" Margin="40,8,40,18" CornerRadius="22" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" VerticalAlignment="Top">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="118"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-              <Border CornerRadius="20,0,0,20" Background="{StaticResource StubGrad}">
+              <Border CornerRadius="16" Margin="12" Background="{StaticResource StubGrad}">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                   <TextBlock x:Name="TxtDataStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                   <TextBlock x:Name="TxtDataStubYear" Text="2024" Foreground="#1D1D1F" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -2271,7 +2271,7 @@ $StWindowXaml = @'
           <Border MaxWidth="980" Margin="40,8,40,18" CornerRadius="22" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" VerticalAlignment="Top">
           <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <Border CornerRadius="20,0,0,20" Background="{StaticResource StubGrad}">
+            <Border CornerRadius="16" Margin="12" Background="{StaticResource StubGrad}">
               <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <TextBlock x:Name="TxtConfirmStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="TxtConfirmStubYear" Text="2024" Foreground="#1D1D1F" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -2356,7 +2356,7 @@ $StWindowXaml = @'
               <Border CornerRadius="20" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
+                  <Border CornerRadius="14" Margin="10" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                       <TextBlock x:Name="TxtProgStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                       <TextBlock x:Name="TxtProgStubYear" Text="2024" Foreground="#1D1D1F" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -2393,7 +2393,7 @@ $StWindowXaml = @'
           <Border MaxWidth="900" Margin="40,8,40,18" CornerRadius="22" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" VerticalAlignment="Top">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="118"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-              <Border CornerRadius="20,0,0,20" Background="{StaticResource StubGrad}">
+              <Border CornerRadius="16" Margin="12" Background="{StaticResource StubGrad}">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                   <TextBlock x:Name="TxtDoneStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                   <TextBlock x:Name="TxtDoneStubYear" Text="2024" Foreground="#1D1D1F" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -4662,7 +4662,7 @@ function Test-StInstalling365 {
 }
 
 function Set-StRichText {
-    # Escribe el texto en un TextBlock; lo que va entre **dobles asteriscos** queda en negrita y blanco.
+    # Escribe el texto en un TextBlock; lo que va entre **dobles asteriscos** queda en negrita.
     param($Target, [string]$Text)
     $Target.Inlines.Clear()
     if (-not $Text) { return }
@@ -4672,7 +4672,7 @@ function Set-StRichText {
         $run = New-Object System.Windows.Documents.Run($parts[$i])
         if ($i % 2 -eq 1) {
             $run.FontWeight = [System.Windows.FontWeights]::Bold
-            $run.Foreground = [System.Windows.Media.Brushes]::White
+            $run.Foreground = $Target.Foreground
         }
         $Target.Inlines.Add($run)
     }
@@ -4952,7 +4952,7 @@ $St.Pool = [runspacefactory]::CreateRunspacePool(1, 4)
 $St.Pool.Open()
 
 # Logo e icono
-$logo = Get-StImage 'assets/logo-safetech-dark.png'
+$logo = Get-StImage 'assets/logo-safetech.png'
 if ($logo) { $St.UI.ImgLogo.Source = $logo } else { $St.UI.ImgLogo.Visibility = 'Collapsed'; $St.UI.LogoFallback.Visibility = 'Visible' }
 $St.Bot = New-StBot
 if ($St.Bot) { $St.UI.BotHost.Content = $St.Bot.View; Start-StBotIdle $St.Bot } else { $St.UI.BotHost.Visibility = 'Collapsed' }
