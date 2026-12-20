@@ -1,0 +1,27 @@
+# Temporal (rama de rediseño): sube las capturas a la rama capturas-rediseno para revisarlas sin descargar artefactos. Se borra antes del merge.
+name: Capturas temporales
+on:
+  push:
+    branches: [claude/project-thread-t8sak8]
+permissions:
+  contents: write
+jobs:
+  capturas:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Autoprueba
+        shell: powershell
+        run: |
+          $env:SAFETECH_OFFICE_MODE = 'selftest'
+          $env:SAFETECH_OFFICE_ASSETS = "$PWD"
+          $env:SAFETECH_OFFICE_OUT = "$PWD\capturas"
+          $text = [IO.File]::ReadAllText("$PWD\office.ps1", [Text.Encoding]::UTF8)
+          Invoke-Expression $text
+      - name: Subir a rama
+        shell: bash
+        run: |
+          mkdir /tmp/c && cp capturas/*.png /tmp/c/
+          git config user.name SafeTech && git config user.email contacto@safe-tech.cl
+          git checkout --orphan capturas-rediseno && git rm -rqf . && cp /tmp/c/*.png .
+          git add *.png && git commit -qm "capturas $GITHUB_SHA" && git push -f origin capturas-rediseno
