@@ -39,7 +39,7 @@ La activación telefónica automática con el código SafeTech (getcid.safe-tech
 
 ## Brand Commitments
 
-- SafeTech: modo oscuro de la guía `web/GUIA_DISENO_SAFETECH.md` del repo SafeTech. Fondo #09111F, superficies #111C2F / #17243A / #20304A, rojo de marca #DC2626 → #991B1B, textos #F8FAFC / #DBE5F1 / #AEBDD0. Solo modo oscuro en esta app (pedido del dueño).
+- SafeTech: desde 1.9.0, el estilo Apple claro de safe-tech.cl (`web/REGLAS_DISENO_TIENDA.md` y `web/public/assets/css/apple.css` del repo SafeTech). Fondo #F5F5F7, tarjetas #FFFFFF, texto #1D1D1F / #424245 / #6E6E73, rojo #D70015 solo para la acción principal. Solo modo claro, igual que la tienda (Gonzalo quitó el modo oscuro de la tienda el 2026-12-16).
 - Logo `assets/logo-safetech-dark.png`.
 - Español de Chile, claro y sin tecnicismos. SafeTech es un revendedor independiente, no afiliado a Microsoft.
 

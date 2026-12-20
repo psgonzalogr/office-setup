@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: toda la app de escritorio (inicio, datos, confirmación, avance, tutorial 365, listo, error, ventanas emergentes). Mode: operate.
 Audience/job: clientes de SafeTech con brecha digital, 40+, que instalan y activan Office una sola vez con el correo de compra abierto.
-Constraints: WPF + Windows PowerShell 5.1, un archivo, solo fuentes de Windows, solo modo oscuro SafeTech, ventana maximizada al abrir, aviso "¿Cómo funciona?" al abrir y sin scroll en 1366x768.
+Constraints: WPF + Windows PowerShell 5.1, un archivo, solo fuentes de Windows, solo modo claro estilo Apple de safe-tech.cl (desde 1.9.0; ver DESIGN.md), ventana maximizada al abrir, aviso "¿Cómo funciona?" al abrir y sin scroll en 1366x768.
 Seed: 48a30e3f (surface, operate). Dealt 6 (lead), 1, 2. Unattended run: the owner asked to proceed while asleep; lead locked, ideas grafted from the other two dealt cards.
 
 ## Direction contract

@@ -2,7 +2,7 @@
 
 [![Validar instalador](https://github.com/psgonzalogr/office-setup/actions/workflows/validar.yml/badge.svg)](https://github.com/psgonzalogr/office-setup/actions/workflows/validar.yml)
 
-Aplicación para que los clientes de SafeTech instalen **Office 2024**, **Office 2021** o **Microsoft 365** con un solo comando, sin tocar la consola después. Se abre maximizada, con el diseño oscuro de SafeTech, y SafeBOT guía cada paso. Está pensada para personas con poca experiencia en computadores: letra grande, una sola acción principal por pantalla y ayuda por WhatsApp siempre visible.
+Aplicación para que los clientes de SafeTech instalen **Office 2024**, **Office 2021** o **Microsoft 365** con un solo comando, sin tocar la consola después. Se abre maximizada, con el diseño claro estilo Apple de safe-tech.cl, y SafeBOT guía cada paso. Está pensada para personas con poca experiencia en computadores: letra grande, una sola acción principal por pantalla y ayuda por WhatsApp siempre visible.
 
 ## Cómo se usa (cliente)
 
@@ -106,7 +106,7 @@ Todo está en un solo archivo, [`office.ps1`](office.ps1) (Windows PowerShell 5.
 
 - **Arranque**: si no es administrador o no es la ventana propia, se relanza elevado (`-Verb RunAs`), oculto y en STA, descargando el script de nuevo en UTF-8.
 - **Motor** (`$StEngine`): detección, ODT, OSPP, API. Se carga en la interfaz y en cada tarea en segundo plano (runspaces), así la ventana nunca se congela.
-- **Interfaz**: XAML con los colores del modo oscuro de la guía de diseño de SafeTech (`#09111F`, superficies `#111C2F`/`#17243A`, rojo `#DC2626 → #991B1B`, textos `#F8FAFC`/`#AEBDD0`).
+- **Interfaz**: XAML con la paleta clara estilo Apple de safe-tech.cl (fondo `#F5F5F7`, tarjetas `#FFFFFF`, texto `#1D1D1F`/`#424245`/`#6E6E73`, rojo `#D70015` solo para la acción principal). Detalle en [`DESIGN.md`](DESIGN.md).
 - **Recursos** en [`assets/`](assets/): logo e ícono, imágenes del tutorial (`tutorial/v2`, ilustraciones con una cuenta de ejemplo), sonidos de aviso (`sonidos`) y voces de SafeBOT (`voz/v6`, voz «Zabra» de ElevenLabs, niveladas a −14,5 LUFS). Se descargan del repositorio al abrir la app y quedan en caché; al regrabar voces o rehacer imágenes se sube la carpeta (`v6` → `v7`) para que los equipos no usen las antiguas.
 
 ### Estructura del repositorio
@@ -148,7 +148,7 @@ Para publicar una versión: subir `Version` en `office.ps1` y anotarla en `CHANG
 
 ## Versión
 
-Versión actual: **1.8.0**. El historial completo está en [`CHANGELOG.md`](CHANGELOG.md).
+Versión actual: **1.9.0**. El historial completo está en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
