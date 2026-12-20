@@ -15,7 +15,7 @@
 $StBranch = 'main'
 if ($env:SAFETECH_OFFICE_BRANCH -match '^[A-Za-z0-9._-]+$') { $StBranch = $env:SAFETECH_OFFICE_BRANCH }
 $StConfig = @{
-    Version     = '1.8.0'
+    Version     = '1.9.0'
     Repo        = 'psgonzalogr/office-setup'
     ScriptUrl   = "https://raw.githubusercontent.com/psgonzalogr/office-setup/$StBranch/office.ps1"
     RawBase     = "https://raw.githubusercontent.com/psgonzalogr/office-setup/$StBranch"
@@ -1675,65 +1675,58 @@ elseif ($StMode -in @('app', 'demo')) {
 
 # ----- Estilos compartidos (ventana principal y ventanas emergentes) -------------------
 $StResXaml = @'
-<SolidColorBrush x:Key="Bg" Color="#09111F"/>
-<SolidColorBrush x:Key="Surface" Color="#111C2F"/>
-<SolidColorBrush x:Key="Surface2" Color="#17243A"/>
-<SolidColorBrush x:Key="Surface3" Color="#20304A"/>
-<SolidColorBrush x:Key="Line" Color="#2A3C57"/>
-<SolidColorBrush x:Key="LineStrong" Color="#405776"/>
-<SolidColorBrush x:Key="Text" Color="#F8FAFC"/>
-<SolidColorBrush x:Key="TextSoft" Color="#DBE5F1"/>
-<SolidColorBrush x:Key="Muted" Color="#AEBDD0"/>
-<SolidColorBrush x:Key="Red" Color="#DC2626"/>
-<SolidColorBrush x:Key="RedText" Color="#FCA5A5"/>
-<SolidColorBrush x:Key="Focus" Color="#FCD34D"/>
-<LinearGradientBrush x:Key="RedGrad" StartPoint="0,0" EndPoint="1,1">
-  <GradientStop Color="#DC2626" Offset="0"/><GradientStop Color="#991B1B" Offset="1"/>
-</LinearGradientBrush>
-<LinearGradientBrush x:Key="RedGradHover" StartPoint="0,0" EndPoint="1,1">
-  <GradientStop Color="#E23434" Offset="0"/><GradientStop Color="#A11D1D" Offset="1"/>
-</LinearGradientBrush>
-<LinearGradientBrush x:Key="StubGrad" StartPoint="0,0" EndPoint="0,1">
-  <GradientStop Color="#DC2626" Offset="0"/><GradientStop Color="#8E1818" Offset="1"/>
-</LinearGradientBrush>
-<LinearGradientBrush x:Key="TopLine" StartPoint="0,0" EndPoint="1,0">
-  <GradientStop Color="#00DC2626" Offset="0"/><GradientStop Color="#DC2626" Offset="0.5"/><GradientStop Color="#00DC2626" Offset="1"/>
-</LinearGradientBrush>
+<SolidColorBrush x:Key="Bg" Color="#F5F5F7"/>
+<SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+<SolidColorBrush x:Key="Surface2" Color="#FFFFFF"/>
+<SolidColorBrush x:Key="Surface3" Color="#E8E8ED"/>
+<SolidColorBrush x:Key="Line" Color="#E5E5EA"/>
+<SolidColorBrush x:Key="LineStrong" Color="#D2D2D7"/>
+<SolidColorBrush x:Key="Text" Color="#1D1D1F"/>
+<SolidColorBrush x:Key="TextSoft" Color="#424245"/>
+<SolidColorBrush x:Key="Muted" Color="#6E6E73"/>
+<SolidColorBrush x:Key="Red" Color="#D70015"/>
+<SolidColorBrush x:Key="RedText" Color="#C4000F"/>
+<SolidColorBrush x:Key="Focus" Color="#A34E00"/>
+<!-- 1.9.0: estilo Apple de safe-tech.cl. Colores planos, sin degradados. -->
+<SolidColorBrush x:Key="RedGrad" Color="#D70015"/>
+<SolidColorBrush x:Key="RedGradHover" Color="#B80012"/>
+<SolidColorBrush x:Key="StubGrad" Color="#F5F5F7"/>
+<SolidColorBrush x:Key="Ink" Color="#1D1D1F"/>
 <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
 <Style x:Key="H1" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="FontSize" Value="34"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="FontSize" Value="34"/>
   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/>
   <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/>
 </Style>
 <Style x:Key="H2" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="FontSize" Value="22"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="FontSize" Value="22"/>
   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/>
   <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/>
 </Style>
 <Style x:Key="Lead" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#C9D5E3"/><Setter Property="FontSize" Value="18"/>
+  <Setter Property="Foreground" Value="#424245"/><Setter Property="FontSize" Value="18"/>
   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="27"/>
   <Setter Property="Margin" Value="0,8,0,0"/>
 </Style>
 <Style x:Key="Body" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#DBE5F1"/><Setter Property="FontSize" Value="17"/>
+  <Setter Property="Foreground" Value="#424245"/><Setter Property="FontSize" Value="17"/>
   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="26"/>
 </Style>
 <Style x:Key="Small" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#AEBDD0"/><Setter Property="FontSize" Value="16"/>
+  <Setter Property="Foreground" Value="#6E6E73"/><Setter Property="FontSize" Value="16"/>
   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="22"/>
 </Style>
 <Style x:Key="Label" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="FontSize" Value="17"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="FontSize" Value="17"/>
   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,8"/>
 </Style>
 <Style x:Key="Kicker" TargetType="TextBlock">
-  <Setter Property="Foreground" Value="#AEBDD0"/><Setter Property="FontSize" Value="15"/>
+  <Setter Property="Foreground" Value="#6E6E73"/><Setter Property="FontSize" Value="15"/>
   <Setter Property="Margin" Value="0,0,0,6"/>
 </Style>
 <Style x:Key="Panel" TargetType="Border">
-  <Setter Property="Background" Value="#111C2F"/><Setter Property="BorderBrush" Value="#2A3C57"/>
+  <Setter Property="Background" Value="#FFFFFF"/><Setter Property="BorderBrush" Value="#E5E5EA"/>
   <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="20"/>
   <Setter Property="Padding" Value="24"/>
 </Style>
@@ -1748,9 +1741,8 @@ $StResXaml = @'
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
       <Grid>
-        <Border x:Name="Ring" CornerRadius="17" Margin="-5" BorderBrush="#FCD34D" BorderThickness="3" Visibility="Hidden"/>
-        <Border x:Name="Bd" CornerRadius="14" Padding="{TemplateBinding Padding}" Background="{StaticResource RedGrad}">
-          <Border.Effect><DropShadowEffect Color="#7F1D1D" BlurRadius="22" ShadowDepth="6" Direction="270" Opacity="0.45"/></Border.Effect>
+        <Border x:Name="Ring" CornerRadius="33" Margin="-4" BorderBrush="#C4000F" BorderThickness="2" Visibility="Hidden"/>
+        <Border x:Name="Bd" CornerRadius="28" Padding="{TemplateBinding Padding}" Background="{StaticResource RedGrad}">
           <ContentPresenter x:Name="Cp" HorizontalAlignment="Center" VerticalAlignment="Center" TextBlock.Foreground="White"/>
         </Border>
       </Grid>
@@ -1758,14 +1750,14 @@ $StResXaml = @'
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource RedGradHover}"/></Trigger>
         <Trigger Property="IsPressed" Value="True"><Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value></Setter></Trigger>
         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
-        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#2A3442"/><Setter TargetName="Bd" Property="BorderBrush" Value="#2A3442"/><Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/><Setter Property="Foreground" Value="#7D8BA0"/><Setter TargetName="Cp" Property="TextBlock.Foreground" Value="#7D8BA0"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#E8E8ED"/><Setter TargetName="Bd" Property="BorderBrush" Value="#E8E8ED"/><Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/><Setter Property="Foreground" Value="#A1A1A6"/><Setter TargetName="Cp" Property="TextBlock.Foreground" Value="#A1A1A6"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
 </Style>
 
 <Style x:Key="BtnSoft" TargetType="Button">
-  <Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="FontWeight" Value="SemiBold"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="FontWeight" Value="SemiBold"/>
   <Setter Property="FontSize" Value="17"/><Setter Property="MinHeight" Value="56"/>
   <Setter Property="Padding" Value="24,12"/><Setter Property="Cursor" Value="Hand"/>
   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -1774,18 +1766,18 @@ $StResXaml = @'
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
       <Grid>
-        <Border x:Name="Ring" CornerRadius="17" Margin="-5" BorderBrush="#FCD34D" BorderThickness="3" Visibility="Hidden"/>
-        <Border x:Name="Bd" CornerRadius="14" Padding="{TemplateBinding Padding}" Background="#17243A" BorderBrush="#6B82A3" BorderThickness="2">
+        <Border x:Name="Ring" CornerRadius="33" Margin="-4" BorderBrush="#C4000F" BorderThickness="2" Visibility="Hidden"/>
+        <Border x:Name="Bd" CornerRadius="28" Padding="{TemplateBinding Padding}" Background="#E8E8ED" BorderBrush="#00000000" BorderThickness="0">
           <ContentPresenter x:Name="Cp" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
       </Grid>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True">
-          <Setter TargetName="Bd" Property="BorderBrush" Value="#AEBDD0"/><Setter TargetName="Bd" Property="Background" Value="#20304A"/>
+          <Setter TargetName="Bd" Property="Background" Value="#DCDCE1"/>
         </Trigger>
         <Trigger Property="IsPressed" Value="True"><Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value></Setter></Trigger>
         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
-        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#2A3442"/><Setter TargetName="Bd" Property="BorderBrush" Value="#2A3442"/><Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/><Setter Property="Foreground" Value="#7D8BA0"/><Setter TargetName="Cp" Property="TextBlock.Foreground" Value="#7D8BA0"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#E8E8ED"/><Setter TargetName="Bd" Property="BorderBrush" Value="#E8E8ED"/><Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/><Setter Property="Foreground" Value="#A1A1A6"/><Setter TargetName="Cp" Property="TextBlock.Foreground" Value="#A1A1A6"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
@@ -1799,15 +1791,15 @@ $StResXaml = @'
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
       <Grid>
-        <Border x:Name="Ring" CornerRadius="17" Margin="-5" BorderBrush="#FCD34D" BorderThickness="3" Visibility="Hidden"/>
-        <Border x:Name="Bd" CornerRadius="14" Padding="{TemplateBinding Padding}" Background="#25D366">
+        <Border x:Name="Ring" CornerRadius="33" Margin="-4" BorderBrush="#C4000F" BorderThickness="2" Visibility="Hidden"/>
+        <Border x:Name="Bd" CornerRadius="28" Padding="{TemplateBinding Padding}" Background="#25D366">
           <ContentPresenter x:Name="Cp" HorizontalAlignment="Center" VerticalAlignment="Center" TextBlock.Foreground="#052E16"/>
         </Border>
       </Grid>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#3BE07A"/></Trigger>
         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
-        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#2A3442"/><Setter TargetName="Bd" Property="BorderBrush" Value="#2A3442"/><Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/><Setter Property="Foreground" Value="#7D8BA0"/><Setter TargetName="Cp" Property="TextBlock.Foreground" Value="#7D8BA0"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#E8E8ED"/><Setter TargetName="Bd" Property="BorderBrush" Value="#E8E8ED"/><Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/><Setter Property="Foreground" Value="#A1A1A6"/><Setter TargetName="Cp" Property="TextBlock.Foreground" Value="#A1A1A6"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
@@ -1817,59 +1809,59 @@ $StResXaml = @'
   <Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/>
   <Setter Property="FontSize" Value="17"/><Setter Property="MinHeight" Value="56"/>
   <Setter Property="Padding" Value="24,12"/><Setter Property="Cursor" Value="Hand"/>
-  <Setter Property="Background" Value="#3B4F6E"/>
+  <Setter Property="Background" Value="#E8E8ED"/>
   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
   <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
   <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value></Setter>
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
       <Grid>
-        <Border x:Name="Ring" CornerRadius="17" Margin="-5" BorderBrush="#FCD34D" BorderThickness="3" Visibility="Hidden"/>
-        <Border x:Name="Bd" CornerRadius="14" Background="{TemplateBinding Background}">
+        <Border x:Name="Ring" CornerRadius="33" Margin="-4" BorderBrush="#C4000F" BorderThickness="2" Visibility="Hidden"/>
+        <Border x:Name="Bd" CornerRadius="28" Background="{TemplateBinding Background}">
           <Grid>
-            <Border x:Name="Shine" CornerRadius="14" Background="#FFFFFF" Opacity="0"/>
+            <Border x:Name="Shine" CornerRadius="28" Background="#000000" Opacity="0"/>
             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" TextBlock.Foreground="{TemplateBinding Foreground}"/>
           </Grid>
         </Border>
       </Grid>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shine" Property="Opacity" Value="0.12"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shine" Property="Opacity" Value="0.06"/></Trigger>
         <Trigger Property="IsPressed" Value="True"><Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value></Setter></Trigger>
         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
-        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#2A3442"/><Setter Property="Foreground" Value="#7D8BA0"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Background" Value="#E8E8ED"/><Setter Property="Foreground" Value="#A1A1A6"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
 </Style>
 
 <Style x:Key="BtnLink" TargetType="Button">
-  <Setter Property="Foreground" Value="#FCA5A5"/><Setter Property="FontWeight" Value="SemiBold"/>
+  <Setter Property="Foreground" Value="#C4000F"/><Setter Property="FontWeight" Value="SemiBold"/>
   <Setter Property="FontSize" Value="16"/><Setter Property="Cursor" Value="Hand"/>
   <Setter Property="Padding" Value="10,8"/><Setter Property="MinHeight" Value="48"/>
   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
-      <Border x:Name="Bd" CornerRadius="10" Padding="{TemplateBinding Padding}" Background="#00000000" BorderBrush="#00000000" BorderThickness="2">
+      <Border x:Name="Bd" CornerRadius="22" Padding="{TemplateBinding Padding}" Background="#00000000" BorderBrush="#00000000" BorderThickness="2">
         <ContentPresenter VerticalAlignment="Center"/>
       </Border>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#26DC2626"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#FCD34D"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14D70015"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#A34E00"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
 </Style>
 
 <Style x:Key="BtnChrome" TargetType="Button">
-  <Setter Property="Foreground" Value="#C9D5E3"/><Setter Property="Width" Value="48"/><Setter Property="Height" Value="40"/>
+  <Setter Property="Foreground" Value="#424245"/><Setter Property="Width" Value="48"/><Setter Property="Height" Value="40"/>
   <Setter Property="FontFamily" Value="{StaticResource Icons}"/><Setter Property="FontSize" Value="12"/>
   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
       <Border x:Name="Bd" CornerRadius="10" Background="#00000000" BorderBrush="#00000000" BorderThickness="2"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#20304A"/><Setter Property="Foreground" Value="#F8FAFC"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#FCD34D"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#E8E8ED"/><Setter Property="Foreground" Value="#1D1D1F"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#A34E00"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
@@ -1881,7 +1873,7 @@ $StResXaml = @'
       <Border x:Name="Bd" CornerRadius="10" Background="#00000000" BorderBrush="#00000000" BorderThickness="2"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#FCD34D"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#A34E00"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
@@ -1889,22 +1881,22 @@ $StResXaml = @'
 
 <Style x:Key="Ticket" TargetType="Button">
   <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-  <Setter Property="Foreground" Value="#F8FAFC"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/>
   <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/>
   <Setter Property="RenderTransform"><Setter.Value><TranslateTransform Y="0"/></Setter.Value></Setter>
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="Button">
       <Grid>
-        <Border x:Name="Ring" CornerRadius="25" Margin="-6" BorderBrush="#FCD34D" BorderThickness="3" Visibility="Hidden"/>
-        <Border x:Name="Bd" CornerRadius="20" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="2">
-          <Border.Effect><DropShadowEffect Color="#000000" BlurRadius="30" ShadowDepth="10" Direction="270" Opacity="0.35"/></Border.Effect>
+        <Border x:Name="Ring" CornerRadius="24" Margin="-4" BorderBrush="#C4000F" BorderThickness="2" Visibility="Hidden"/>
+        <Border x:Name="Bd" CornerRadius="20" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="1">
+          <Border.Effect><DropShadowEffect Color="#000000" BlurRadius="32" ShadowDepth="8" Direction="270" Opacity="0.08"/></Border.Effect>
           <ContentPresenter/>
         </Border>
       </Grid>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True">
-          <Setter TargetName="Bd" Property="BorderBrush" Value="#DC2626"/>
-          <Setter Property="RenderTransform"><Setter.Value><TranslateTransform Y="-4"/></Setter.Value></Setter>
+          <Setter TargetName="Bd" Property="BorderBrush" Value="#D2D2D7"/>
+          <Setter Property="RenderTransform"><Setter.Value><TranslateTransform Y="-2"/></Setter.Value></Setter>
         </Trigger>
         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
         <Trigger Property="IsPressed" Value="True"><Setter Property="RenderTransform"><Setter.Value><TranslateTransform Y="0"/></Setter.Value></Setter></Trigger>
@@ -1914,36 +1906,36 @@ $StResXaml = @'
 </Style>
 
 <Style x:Key="Field" TargetType="TextBox">
-  <Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="CaretBrush" Value="#F8FAFC"/>
-  <Setter Property="SelectionBrush" Value="#DC2626"/><Setter Property="FontSize" Value="21"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="CaretBrush" Value="#1D1D1F"/>
+  <Setter Property="SelectionBrush" Value="#F5B5BB"/><Setter Property="FontSize" Value="21"/>
   <Setter Property="FontFamily" Value="Consolas, Segoe UI"/><Setter Property="Height" Value="58"/>
   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="TextBox">
-      <Border x:Name="Bd" CornerRadius="14" Background="#0C1626" BorderBrush="#6B82A3" BorderThickness="2">
+      <Border x:Name="Bd" CornerRadius="14" Background="#FFFFFF" BorderBrush="#D2D2D7" BorderThickness="1.5">
         <Grid Margin="18,0">
-          <TextBlock x:Name="Ph" Text="{TemplateBinding Tag}" Foreground="#8FA3BE" VerticalAlignment="Center" Visibility="Collapsed" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"/>
+          <TextBlock x:Name="Ph" Text="{TemplateBinding Tag}" Foreground="#86868B" VerticalAlignment="Center" Visibility="Collapsed" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"/>
           <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
         </Grid>
       </Border>
       <ControlTemplate.Triggers>
         <Trigger Property="Text" Value=""><Setter TargetName="Ph" Property="Visibility" Value="Visible"/></Trigger>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#AEBDD0"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#FCD34D"/><Setter TargetName="Bd" Property="Background" Value="#111C2F"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#86868B"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#1D1D1F"/><Setter TargetName="Bd" Property="BorderThickness" Value="2"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
 </Style>
 
 <Style x:Key="Check" TargetType="CheckBox">
-  <Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="FontSize" Value="17"/>
+  <Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="FontSize" Value="17"/>
   <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="CheckBox">
-      <Border x:Name="Row" CornerRadius="14" Background="#17243A" BorderBrush="#405776" BorderThickness="2" Padding="18,14" MinHeight="58">
+      <Border x:Name="Row" CornerRadius="14" Background="#FFFFFF" BorderBrush="#D2D2D7" BorderThickness="1.5" Padding="18,14" MinHeight="58">
         <Grid>
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <Border x:Name="Box" Width="28" Height="28" CornerRadius="8" BorderBrush="#8FA3BE" BorderThickness="2" Background="#00000000" VerticalAlignment="Center">
+          <Border x:Name="Box" Width="28" Height="28" CornerRadius="8" BorderBrush="#86868B" BorderThickness="2" Background="#00000000" VerticalAlignment="Center">
             <TextBlock x:Name="Mark" Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="15" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
           </Border>
           <ContentPresenter Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center"/>
@@ -1951,11 +1943,11 @@ $StResXaml = @'
       </Border>
       <ControlTemplate.Triggers>
         <Trigger Property="IsChecked" Value="True">
-          <Setter TargetName="Box" Property="Background" Value="#059669"/><Setter TargetName="Box" Property="BorderBrush" Value="#059669"/>
-          <Setter TargetName="Mark" Property="Visibility" Value="Visible"/><Setter TargetName="Row" Property="BorderBrush" Value="#059669"/>
+          <Setter TargetName="Box" Property="Background" Value="#248A3D"/><Setter TargetName="Box" Property="BorderBrush" Value="#248A3D"/>
+          <Setter TargetName="Mark" Property="Visibility" Value="Visible"/><Setter TargetName="Row" Property="BorderBrush" Value="#248A3D"/>
         </Trigger>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#20304A"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="#FCD34D"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#F5F5F7"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="#C4000F"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Setter.Value></Setter>
@@ -1966,13 +1958,13 @@ $StResXaml = @'
   <Setter Property="Template"><Setter.Value>
     <ControlTemplate TargetType="ScrollBar">
       <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
-        <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="5" Background="#6B82A3" Margin="2,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+        <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="5" Background="#C7C7CC" Margin="2,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
       </Track>
     </ControlTemplate>
   </Setter.Value></Setter>
 </Style>
 <Style TargetType="ToolTip">
-  <Setter Property="Background" Value="#20304A"/><Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="BorderBrush" Value="#405776"/><Setter Property="FontSize" Value="15"/>
+  <Setter Property="Background" Value="#E8E8ED"/><Setter Property="Foreground" Value="#1D1D1F"/><Setter Property="BorderBrush" Value="#D2D2D7"/><Setter Property="FontSize" Value="15"/>
 </Style>
 '@
 
@@ -1981,7 +1973,7 @@ $StWindowXaml = @'
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Instalador de Office | SafeTech" Width="1280" Height="760" MinWidth="960" MinHeight="620"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
-        Background="#09111F" Foreground="#F8FAFC" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="17"
+        Background="#F5F5F7" Foreground="#1D1D1F" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="17"
         UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Ideal">
   <WindowChrome.WindowChrome>
     <WindowChrome CaptionHeight="64" ResizeBorderThickness="7" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
@@ -1989,7 +1981,7 @@ $StWindowXaml = @'
   <Window.Resources>
     __RESOURCES__
   </Window.Resources>
-  <Border x:Name="RootBorder" BorderBrush="#2A3C57" BorderThickness="1" Background="#09111F">
+  <Border x:Name="RootBorder" BorderBrush="#D2D2D7" BorderThickness="1" Background="#F5F5F7">
   <Grid x:Name="Root">
     <Grid.LayoutTransform><ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1"/></Grid.LayoutTransform>
     <Grid.RowDefinitions>
@@ -2000,32 +1992,32 @@ $StWindowXaml = @'
     </Grid.RowDefinitions>
 
     <!-- Barra superior -->
-    <Border Grid.Row="0" Background="#0C1626" BorderBrush="#2A3C57" BorderThickness="0,0,0,1">
+    <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E5E5EA" BorderThickness="0,0,0,1">
       <Grid Margin="24,0,10,0">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <Grid>
             <Image x:Name="ImgLogo" Height="32" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
             <StackPanel x:Name="LogoFallback" Orientation="Horizontal" Visibility="Collapsed">
-              <TextBlock Text="Safe" Foreground="#DC2626" FontSize="24" FontWeight="Bold" FontStyle="Italic"/>
-              <TextBlock Text="Tech" Foreground="#F8FAFC" FontSize="24" FontWeight="Black"/>
+              <TextBlock Text="Safe" Foreground="#D70015" FontSize="24" FontWeight="Bold" FontStyle="Italic"/>
+              <TextBlock Text="Tech" Foreground="#1D1D1F" FontSize="24" FontWeight="Black"/>
             </StackPanel>
           </Grid>
-          <Border Width="1" Height="24" Background="#2A3C57" Margin="18,0"/>
-          <TextBlock Text="Instalador de Office" Foreground="#DBE5F1" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
-          <Border x:Name="DemoBadge" Visibility="Collapsed" Margin="16,0,0,0" CornerRadius="10" Background="#26F59E0B" BorderBrush="#F59E0B" BorderThickness="1.5" Padding="12,4" VerticalAlignment="Center">
-            <TextBlock Text="MODO DEMOSTRACIÓN · no instala ni cambia nada" Foreground="#FCD34D" FontSize="15" FontWeight="Bold"/>
+          <Border Width="1" Height="24" Background="#E5E5EA" Margin="18,0"/>
+          <TextBlock Text="Instalador de Office" Foreground="#424245" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <Border x:Name="DemoBadge" Visibility="Collapsed" Margin="16,0,0,0" CornerRadius="10" Background="#FFF4E0" BorderBrush="#E08600" BorderThickness="1.5" Padding="12,4" VerticalAlignment="Center">
+            <TextBlock Text="MODO DEMOSTRACIÓN · no instala ni cambia nada" Foreground="#A34E00" FontSize="15" FontWeight="Bold"/>
           </Border>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-          <Button x:Name="BtnSound" Style="{StaticResource BtnSolid}" Background="#059669" MinHeight="48" Padding="16,6" FontSize="16" Margin="0,0,10,0" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Activa o apaga los sonidos y la voz de SafeBOT">
+          <Button x:Name="BtnSound" Style="{StaticResource BtnSoft}" MinHeight="44" Padding="16,6" FontSize="16" Margin="0,0,10,0" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Activa o apaga los sonidos y la voz de SafeBOT">
             <StackPanel Orientation="Horizontal">
               <TextBlock x:Name="TxtSoundIcon" Text="&#xE767;" FontFamily="{StaticResource Icons}" FontSize="16" VerticalAlignment="Center" Margin="0,0,9,0"/>
               <TextBlock x:Name="TxtSound" Text="Sonido activado" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
-          <Button x:Name="BtnAbout" Style="{StaticResource BtnSolid}" Background="#2563EB" MinHeight="48" Padding="16,6" FontSize="16" Margin="0,0,14,0" WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button x:Name="BtnAbout" Style="{StaticResource BtnSoft}" MinHeight="44" Padding="16,6" FontSize="16" Margin="0,0,14,0" WindowChrome.IsHitTestVisibleInChrome="True">
             <StackPanel Orientation="Horizontal">
-              <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" FontSize="16" VerticalAlignment="Center" Margin="0,0,9,0"/>
+              <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" FontSize="16" Foreground="#0066CC" VerticalAlignment="Center" Margin="0,0,9,0"/>
               <TextBlock Text="¿Cómo funciona?" VerticalAlignment="Center"/>
             </StackPanel>
           </Button>
@@ -2041,9 +2033,9 @@ $StWindowXaml = @'
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <ContentControl x:Name="BotHost" Height="72" Width="56" VerticalAlignment="Center" Focusable="False"/>
       <Grid Grid.Column="1" Margin="10,0,24,0" VerticalAlignment="Center" HorizontalAlignment="Left">
-        <Path Data="M 12,0 L 0,10 L 12,20 Z" Fill="#17243A" Stroke="#2A3C57" StrokeThickness="1.5" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-        <Border Margin="10,0,0,0" CornerRadius="18" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="1.5" Padding="20,12" MaxWidth="660">
-          <TextBlock x:Name="TxtGuide" Foreground="#F8FAFC" FontSize="18" TextWrapping="Wrap" LineHeight="26" Text=""/>
+        <Path Data="M 12,0 L 0,10 L 12,20 Z" Fill="#FFFFFF" Stroke="#00000000" StrokeThickness="0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        <Border Margin="10,0,0,0" CornerRadius="18" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" Padding="20,12" MaxWidth="660">
+          <TextBlock x:Name="TxtGuide" Foreground="#1D1D1F" FontSize="18" TextWrapping="Wrap" LineHeight="26" Text=""/>
         </Border>
       </Grid>
       <StackPanel x:Name="Journey" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -2087,28 +2079,25 @@ $StWindowXaml = @'
                   <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                   <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                      <TextBlock Text="OFFICE" Foreground="#FECACA" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
-                      <TextBlock Text="2024" Foreground="White" FontSize="32" FontWeight="Black" HorizontalAlignment="Center"/>
+                      <TextBlock Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <TextBlock Text="2024" Foreground="#1D1D1F" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
                     </StackPanel>
                   </Border>
-                  <Line Grid.Column="1" X1="0" Y1="16" X2="0" Y2="238" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="24" Height="24" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="96,-12,0,0"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="24" Height="24" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="96,0,0,-12"/>
                   <StackPanel Grid.Column="1" Margin="24,20,18,0">
                     <TextBlock Text="Office 2024" FontSize="26" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
                     <TextBlock Text="Word, Excel, PowerPoint y más" Style="{StaticResource Small}" FontSize="16" Margin="0,2,0,14"/>
                     <Grid Margin="0,0,0,8">
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <Border Width="24" Height="24" CornerRadius="12" Background="#26059669" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                      <TextBlock Grid.Column="1" Text="Licencia para siempre" FontSize="16" Foreground="#DBE5F1" Margin="10,1,0,0" TextWrapping="Wrap"/>
+                      <Border Width="24" Height="24" CornerRadius="12" Background="#E3F4E7" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                      <TextBlock Grid.Column="1" Text="Licencia para siempre" FontSize="16" Foreground="#424245" Margin="10,1,0,0" TextWrapping="Wrap"/>
                     </Grid>
                     <Grid>
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <Border Width="24" Height="24" CornerRadius="12" Background="#26059669" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                      <TextBlock Grid.Column="1" Text="Se activa con tu código" FontSize="16" Foreground="#DBE5F1" Margin="10,1,0,0" TextWrapping="Wrap"/>
+                      <Border Width="24" Height="24" CornerRadius="12" Background="#E3F4E7" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                      <TextBlock Grid.Column="1" Text="Se activa con tu código" FontSize="16" Foreground="#424245" Margin="10,1,0,0" TextWrapping="Wrap"/>
                     </Grid>
                   </StackPanel>
-                  <Border Grid.Column="1" VerticalAlignment="Bottom" Margin="24,0,18,18" CornerRadius="12" Background="{StaticResource RedGrad}" Height="54">
+                  <Border Grid.Column="1" VerticalAlignment="Bottom" Margin="24,0,18,18" CornerRadius="27" Background="{StaticResource RedGrad}" Height="54">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                       <TextBlock Text="Instalar Office 2024" Foreground="White" FontSize="17" FontWeight="SemiBold"/>
                       <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="10,1,0,0"/>
@@ -2121,28 +2110,25 @@ $StWindowXaml = @'
                   <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                   <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                      <TextBlock Text="OFFICE" Foreground="#FECACA" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
-                      <TextBlock Text="2021" Foreground="White" FontSize="32" FontWeight="Black" HorizontalAlignment="Center"/>
+                      <TextBlock Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <TextBlock Text="2021" Foreground="#1D1D1F" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
                     </StackPanel>
                   </Border>
-                  <Line Grid.Column="1" X1="0" Y1="16" X2="0" Y2="238" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="24" Height="24" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="96,-12,0,0"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="24" Height="24" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="96,0,0,-12"/>
                   <StackPanel Grid.Column="1" Margin="24,20,18,0">
                     <TextBlock Text="Office 2021" FontSize="26" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
                     <TextBlock Text="Word, Excel, PowerPoint y más" Style="{StaticResource Small}" FontSize="16" Margin="0,2,0,14"/>
                     <Grid Margin="0,0,0,8">
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <Border Width="24" Height="24" CornerRadius="12" Background="#26059669" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                      <TextBlock Grid.Column="1" Text="Licencia para siempre" FontSize="16" Foreground="#DBE5F1" Margin="10,1,0,0" TextWrapping="Wrap"/>
+                      <Border Width="24" Height="24" CornerRadius="12" Background="#E3F4E7" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                      <TextBlock Grid.Column="1" Text="Licencia para siempre" FontSize="16" Foreground="#424245" Margin="10,1,0,0" TextWrapping="Wrap"/>
                     </Grid>
                     <Grid>
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <Border Width="24" Height="24" CornerRadius="12" Background="#26059669" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                      <TextBlock Grid.Column="1" Text="Se activa con tu código" FontSize="16" Foreground="#DBE5F1" Margin="10,1,0,0" TextWrapping="Wrap"/>
+                      <Border Width="24" Height="24" CornerRadius="12" Background="#E3F4E7" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                      <TextBlock Grid.Column="1" Text="Se activa con tu código" FontSize="16" Foreground="#424245" Margin="10,1,0,0" TextWrapping="Wrap"/>
                     </Grid>
                   </StackPanel>
-                  <Border Grid.Column="1" VerticalAlignment="Bottom" Margin="24,0,18,18" CornerRadius="12" Background="{StaticResource RedGrad}" Height="54">
+                  <Border Grid.Column="1" VerticalAlignment="Bottom" Margin="24,0,18,18" CornerRadius="27" Background="{StaticResource RedGrad}" Height="54">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                       <TextBlock Text="Instalar Office 2021" Foreground="White" FontSize="17" FontWeight="SemiBold"/>
                       <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="10,1,0,0"/>
@@ -2155,28 +2141,25 @@ $StWindowXaml = @'
                   <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                   <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                      <TextBlock Text="MICROSOFT" Foreground="#FECACA" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
-                      <TextBlock Text="365" Foreground="White" FontSize="34" FontWeight="Black" HorizontalAlignment="Center"/>
+                      <TextBlock Text="Microsoft" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <TextBlock Text="365" Foreground="#1D1D1F" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"/>
                     </StackPanel>
                   </Border>
-                  <Line Grid.Column="1" X1="0" Y1="16" X2="0" Y2="238" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="24" Height="24" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="96,-12,0,0"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="24" Height="24" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="96,0,0,-12"/>
                   <StackPanel Grid.Column="1" Margin="24,20,18,0">
                     <TextBlock Text="Microsoft 365" FontSize="26" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
                     <TextBlock Text="Word, Excel, PowerPoint y más" Style="{StaticResource Small}" FontSize="16" Margin="0,2,0,14"/>
                     <Grid Margin="0,0,0,8">
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <Border Width="24" Height="24" CornerRadius="12" Background="#26059669" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                      <TextBlock Grid.Column="1" Text="Con tu cuenta de SafeTech" FontSize="16" Foreground="#DBE5F1" Margin="10,1,0,0" TextWrapping="Wrap"/>
+                      <Border Width="24" Height="24" CornerRadius="12" Background="#E3F4E7" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                      <TextBlock Grid.Column="1" Text="Con tu cuenta de SafeTech" FontSize="16" Foreground="#424245" Margin="10,1,0,0" TextWrapping="Wrap"/>
                     </Grid>
                     <Grid>
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <Border Width="24" Height="24" CornerRadius="12" Background="#26059669" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                      <TextBlock Grid.Column="1" Text="Te guiamos paso a paso" FontSize="16" Foreground="#DBE5F1" Margin="10,1,0,0" TextWrapping="Wrap"/>
+                      <Border Width="24" Height="24" CornerRadius="12" Background="#E3F4E7" VerticalAlignment="Top"><TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                      <TextBlock Grid.Column="1" Text="Te guiamos paso a paso" FontSize="16" Foreground="#424245" Margin="10,1,0,0" TextWrapping="Wrap"/>
                     </Grid>
                   </StackPanel>
-                  <Border Grid.Column="1" VerticalAlignment="Bottom" Margin="24,0,18,18" CornerRadius="12" Background="{StaticResource RedGrad}" Height="54">
+                  <Border Grid.Column="1" VerticalAlignment="Bottom" Margin="24,0,18,18" CornerRadius="27" Background="{StaticResource RedGrad}" Height="54">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                       <TextBlock Text="Instalar Microsoft 365" Foreground="White" FontSize="17" FontWeight="SemiBold"/>
                       <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="10,1,0,0"/>
@@ -2189,7 +2172,7 @@ $StWindowXaml = @'
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <Border Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="#26FFFFFF" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0">
+                <Border Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="#14000000" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0">
                   <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource Small}" FontSize="16" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,20,0" Text="¿Office falla o quieres quitarlo? Lo desinstalamos por completo. Tus documentos y correos no se tocan."/>
@@ -2201,13 +2184,13 @@ $StWindowXaml = @'
                   <TextBlock Style="{StaticResource Small}" FontSize="16" Text="Puedes activarlo o conectar tu cuenta sin volver a instalar." Margin="0,2,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                  <Button x:Name="BtnOnlyActivate" Style="{StaticResource BtnPrimary}" MinHeight="50" Padding="20,10" Margin="0,0,12,0">
+                  <Button x:Name="BtnOnlyActivate" Style="{StaticResource BtnSoft}" MinHeight="50" Padding="20,10" Margin="0,0,12,0">
                     <StackPanel Orientation="Horizontal">
                       <TextBlock Text="&#xE8D7;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                       <TextBlock Text="Solo activar Office 2021 o 2024"/>
                     </StackPanel>
                   </Button>
-                  <Button x:Name="BtnOnlyTutorial" Style="{StaticResource BtnPrimary}" MinHeight="50" Padding="20,10">
+                  <Button x:Name="BtnOnlyTutorial" Style="{StaticResource BtnSoft}" MinHeight="50" Padding="20,10">
                     <StackPanel Orientation="Horizontal">
                       <TextBlock Text="&#xE77B;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                       <TextBlock Text="Conectar mi cuenta 365"/>
@@ -2223,21 +2206,18 @@ $StWindowXaml = @'
       <!-- DATOS DE LA COMPRA -->
       <Grid x:Name="PageData" Visibility="Collapsed">
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-          <Border MaxWidth="940" Margin="40,8,40,18" CornerRadius="22" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="2" VerticalAlignment="Top">
+          <Border MaxWidth="940" Margin="40,8,40,18" CornerRadius="22" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" VerticalAlignment="Top">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="118"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
               <Border CornerRadius="20,0,0,20" Background="{StaticResource StubGrad}">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                  <TextBlock x:Name="TxtDataStubLabel" Text="OFFICE" Foreground="#FECACA" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
-                  <TextBlock x:Name="TxtDataStubYear" Text="2024" Foreground="White" FontSize="34" FontWeight="Black" HorizontalAlignment="Center"/>
+                  <TextBlock x:Name="TxtDataStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                  <TextBlock x:Name="TxtDataStubYear" Text="2024" Foreground="#1D1D1F" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"/>
                 </StackPanel>
               </Border>
-              <Line Grid.Column="1" X1="0" Y1="0" X2="0" Y2="1" Stretch="Fill" Margin="0,20" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-              <Ellipse Grid.ColumnSpan="2" Width="26" Height="26" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="105,-13,0,0"/>
-              <Ellipse Grid.ColumnSpan="2" Width="26" Height="26" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="105,0,0,-13"/>
               <StackPanel Grid.Column="1" Margin="36,26,36,26">
                 <TextBlock Style="{StaticResource H1}" FontSize="30" Text="Escribe los datos de tu compra"/>
-                <TextBlock Style="{StaticResource Body}" Foreground="#C9D5E3" Margin="0,6,0,0" Text="Están en el correo que te envió SafeTech. Puedes copiarlos y pulsar «Pegar»."/>
+                <TextBlock Style="{StaticResource Body}" Foreground="#424245" Margin="0,6,0,0" Text="Están en el correo que te envió SafeTech. Puedes copiarlos y pulsar «Pegar»."/>
                 <TextBlock Style="{StaticResource Label}" Text="Clave de producto" Margin="0,20,0,8"/>
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -2254,8 +2234,8 @@ $StWindowXaml = @'
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <TextBox x:Name="InCode" Style="{StaticResource Field}" Tag="ST-XXXXXX" MaxLength="200" AutomationProperties.Name="Código de activación SafeTech"/>
-                  <Border x:Name="ChipCode" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" CornerRadius="14" Height="28" Padding="12,0" Visibility="Collapsed" Background="#17243A" BorderBrush="#059669" BorderThickness="1.5">
-                    <TextBlock x:Name="TxtCodeStatus" FontSize="14" FontWeight="SemiBold" Foreground="#6EE7B7" VerticalAlignment="Center" Text=""/>
+                  <Border x:Name="ChipCode" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" CornerRadius="14" Height="28" Padding="12,0" Visibility="Collapsed" Background="#FFFFFF" BorderBrush="#248A3D" BorderThickness="1.5">
+                    <TextBlock x:Name="TxtCodeStatus" FontSize="14" FontWeight="SemiBold" Foreground="#1D7A3A" VerticalAlignment="Center" Text=""/>
                   </Border>
                   <Button x:Name="BtnPasteCode" Grid.Column="1" Style="{StaticResource BtnSoft}" Margin="12,0,0,0" MinHeight="58" Padding="18,8">
                     <StackPanel Orientation="Horizontal">
@@ -2275,7 +2255,7 @@ $StWindowXaml = @'
                     </StackPanel>
                   </Button>
                   <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
-                    <TextBlock Text="&#xE72E;" FontFamily="{StaticResource Icons}" FontSize="15" Foreground="#AEBDD0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="&#xE72E;" FontFamily="{StaticResource Icons}" FontSize="15" Foreground="#6E6E73" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <TextBlock Style="{StaticResource Small}" Text="Tus datos solo se usan para activar Office." VerticalAlignment="Center"/>
                   </StackPanel>
                 </Grid>
@@ -2288,30 +2268,27 @@ $StWindowXaml = @'
       <!-- CONFIRMACION -->
       <Grid x:Name="PageConfirm" Visibility="Collapsed">
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-          <Border MaxWidth="980" Margin="40,8,40,18" CornerRadius="22" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="2" VerticalAlignment="Top">
+          <Border MaxWidth="980" Margin="40,8,40,18" CornerRadius="22" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" VerticalAlignment="Top">
           <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
             <Border CornerRadius="20,0,0,20" Background="{StaticResource StubGrad}">
               <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock x:Name="TxtConfirmStubLabel" Text="OFFICE" Foreground="#FECACA" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
-                <TextBlock x:Name="TxtConfirmStubYear" Text="2024" Foreground="White" FontSize="32" FontWeight="Black" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TxtConfirmStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TxtConfirmStubYear" Text="2024" Foreground="#1D1D1F" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
               </StackPanel>
             </Border>
-            <Line Grid.Column="1" X1="0" Y1="0" X2="0" Y2="1" Stretch="Fill" Margin="0,20" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-            <Ellipse Grid.ColumnSpan="2" Width="26" Height="26" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="95,-13,0,0"/>
-            <Ellipse Grid.ColumnSpan="2" Width="26" Height="26" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="95,0,0,-13"/>
           <StackPanel Grid.Column="1" Margin="32,20,32,14">
             <TextBlock x:Name="TxtConfirmTitle" Style="{StaticResource H1}" FontSize="28" Text="Antes de empezar"/>
             <TextBlock x:Name="TxtConfirmLead" Style="{StaticResource Lead}" Text="" Visibility="Collapsed"/>
-            <Border x:Name="PanelDetected" Style="{StaticResource Panel}" Background="#111C2F" Margin="0,12,0,0" Padding="18,12">
+            <Border x:Name="PanelDetected" Style="{StaticResource Panel}" Background="#F5F5F7" BorderThickness="0" Margin="0,12,0,0" Padding="18,12">
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                <Border x:Name="DetectedIconBg" Width="48" Height="48" CornerRadius="14" Background="#26F59E0B" VerticalAlignment="Top">
-                  <TextBlock x:Name="DetectedIcon" Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#FCD34D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Border x:Name="DetectedIconBg" Width="48" Height="48" CornerRadius="14" Background="#FFF4E0" VerticalAlignment="Top">
+                  <TextBlock x:Name="DetectedIcon" Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#A34E00" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center">
                   <TextBlock x:Name="TxtDetectedTitle" Text="" FontWeight="SemiBold" FontSize="19" TextWrapping="Wrap"/>
-                  <TextBlock x:Name="TxtDetected" Style="{StaticResource Body}" Foreground="#C9D5E3" Margin="0,4,0,0" Text=""/>
+                  <TextBlock x:Name="TxtDetected" Style="{StaticResource Body}" Foreground="#424245" Margin="0,4,0,0" Text=""/>
                 </StackPanel>
               </Grid>
             </Border>
@@ -2341,26 +2318,26 @@ $StWindowXaml = @'
             <StackPanel Margin="0,0,36,0">
               <TextBlock x:Name="TxtProgTitle" Style="{StaticResource H1}" FontSize="30" Text="Instalando Office"/>
               <TextBlock x:Name="TxtProgDetail" Style="{StaticResource Lead}" FontSize="19" Text="Preparando..." MinHeight="54"/>
-              <Border x:Name="StillWorking" Visibility="Collapsed" CornerRadius="12" Background="#17243A" BorderBrush="#405776" BorderThickness="1" Padding="14,10" Margin="0,8,0,0">
+              <Border x:Name="StillWorking" Visibility="Collapsed" CornerRadius="12" Background="#FFFFFF" BorderBrush="#D2D2D7" BorderThickness="1" Padding="14,10" Margin="0,8,0,0">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <TextBlock Text="&#xE916;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#93C5FD" Margin="0,2,12,0"/>
-                  <TextBlock x:Name="TxtStillWorking" Grid.Column="1" Foreground="#DBE5F1" FontSize="16" TextWrapping="Wrap" LineHeight="23"/>
+                  <TextBlock Text="&#xE916;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#0066CC" Margin="0,2,12,0"/>
+                  <TextBlock x:Name="TxtStillWorking" Grid.Column="1" Foreground="#424245" FontSize="16" TextWrapping="Wrap" LineHeight="23"/>
                 </Grid>
               </Border>
               <Grid Margin="0,14,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <Border x:Name="ProgTrack" Height="14" CornerRadius="7" Background="#20304A" VerticalAlignment="Center">
-                  <Border x:Name="ProgFill" HorizontalAlignment="Left" Width="0" CornerRadius="7" Background="{StaticResource RedGrad}"/>
+                <Border x:Name="ProgTrack" Height="14" CornerRadius="7" Background="#E8E8ED" VerticalAlignment="Center">
+                  <Border x:Name="ProgFill" HorizontalAlignment="Left" Width="0" CornerRadius="7" Background="{StaticResource Ink}"/>
                 </Border>
                 <TextBlock x:Name="TxtProgCount" Grid.Column="1" Style="{StaticResource Small}" FontSize="16" Margin="16,0,0,0" VerticalAlignment="Center" Text=""/>
               </Grid>
               <StackPanel x:Name="StackSteps" Margin="0,18,0,0"/>
               <StackPanel x:Name="PanelDetailLog" Visibility="Collapsed" Margin="0,6,0,0">
                 <Button x:Name="BtnDetailLog" Style="{StaticResource BtnLink}" HorizontalAlignment="Left" Content="Ver detalle de lo que se está quitando"/>
-                <Border x:Name="DetailLogBox" Visibility="Collapsed" CornerRadius="12" Background="#0C1626" BorderBrush="#2A3C57" BorderThickness="1" Padding="12,10" Margin="0,6,0,0">
+                <Border x:Name="DetailLogBox" Visibility="Collapsed" CornerRadius="12" Background="#F5F5F7" BorderBrush="#E5E5EA" BorderThickness="1" Padding="12,10" Margin="0,6,0,0">
                   <ScrollViewer x:Name="DetailLogScroll" MaxHeight="170" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <TextBlock x:Name="TxtDetailLog" FontFamily="Consolas, Cascadia Mono" FontSize="13" Foreground="#AEBDD0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="TxtDetailLog" FontFamily="Consolas, Cascadia Mono" FontSize="13" Foreground="#6E6E73" TextWrapping="Wrap"/>
                   </ScrollViewer>
                 </Border>
               </StackPanel>
@@ -2376,33 +2353,30 @@ $StWindowXaml = @'
               </Border>
             </StackPanel>
             <StackPanel Grid.Column="1">
-              <Border CornerRadius="20" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="2">
+              <Border CornerRadius="20" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                   <Border CornerRadius="18,0,0,18" Background="{StaticResource StubGrad}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                      <TextBlock x:Name="TxtProgStubLabel" Text="OFFICE" Foreground="#FECACA" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
-                      <TextBlock x:Name="TxtProgStubYear" Text="2024" Foreground="White" FontSize="26" FontWeight="Black" HorizontalAlignment="Center"/>
+                      <TextBlock x:Name="TxtProgStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                      <TextBlock x:Name="TxtProgStubYear" Text="2024" Foreground="#1D1D1F" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
                     </StackPanel>
                   </Border>
-                  <Line Grid.Column="1" X1="0" Y1="0" X2="0" Y2="1" Stretch="Fill" Margin="0,16" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="22" Height="22" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="77,-11,0,0"/>
-                  <Ellipse Grid.ColumnSpan="2" Width="22" Height="22" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="77,0,0,-11"/>
                   <StackPanel Grid.Column="1" Margin="22,18,18,18">
                     <TextBlock Text="Llevamos" Style="{StaticResource Small}"/>
                     <TextBlock x:Name="TxtElapsed" Text="00:00" FontSize="36" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
                     <TextBlock x:Name="TxtElapsedNote" Style="{StaticResource Small}" Text="Suele tardar entre 10 y 40 minutos, según tu Internet."/>
-                    <Border x:Name="ProgStamp" HorizontalAlignment="Left" Margin="2,14,0,0" CornerRadius="10" BorderBrush="#F59E0B" BorderThickness="3" Padding="12,4" RenderTransformOrigin="0.5,0.5">
-                      <Border.RenderTransform><TransformGroup><ScaleTransform x:Name="ProgStampScale" ScaleX="1" ScaleY="1"/><RotateTransform Angle="-6"/></TransformGroup></Border.RenderTransform>
-                      <TextBlock x:Name="TxtProgStamp" Text="PENDIENTE" FontSize="17" FontWeight="Black" Foreground="#FCD34D"/>
+                    <Border x:Name="ProgStamp" HorizontalAlignment="Left" Margin="0,14,0,0" CornerRadius="16" Background="#FFF4E0" BorderThickness="0" Padding="14,5" RenderTransformOrigin="0.5,0.5">
+                      <Border.RenderTransform><TransformGroup><ScaleTransform x:Name="ProgStampScale" ScaleX="1" ScaleY="1"/></TransformGroup></Border.RenderTransform>
+                      <TextBlock x:Name="TxtProgStamp" Text="Pendiente" FontSize="16" FontWeight="SemiBold" Foreground="#A34E00"/>
                     </Border>
                   </StackPanel>
                 </Grid>
               </Border>
-              <Border Style="{StaticResource Panel}" Margin="0,16,0,0" BorderBrush="#80F59E0B" Background="#1AF59E0B" Padding="20,16">
+              <Border Style="{StaticResource Panel}" Margin="0,16,0,0" BorderBrush="#F5D19A" Background="#FFF8EC" Padding="20,16">
                 <StackPanel>
                   <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#FCD34D" VerticalAlignment="Center"/>
+                    <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#A34E00" VerticalAlignment="Center"/>
                     <TextBlock Text="Mientras tanto" FontWeight="SemiBold" FontSize="18" Margin="10,0,0,0"/>
                   </StackPanel>
                   <TextBlock x:Name="TxtWhile" Style="{StaticResource Body}" FontSize="16" Margin="0,8,0,0" Text="No apagues ni reinicies el computador."/>
@@ -2416,18 +2390,15 @@ $StWindowXaml = @'
       <!-- LISTO -->
       <Grid x:Name="PageDone" Visibility="Collapsed">
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-          <Border MaxWidth="900" Margin="40,8,40,18" CornerRadius="22" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="2" VerticalAlignment="Top">
+          <Border MaxWidth="900" Margin="40,8,40,18" CornerRadius="22" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" VerticalAlignment="Top">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="118"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
               <Border CornerRadius="20,0,0,20" Background="{StaticResource StubGrad}">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                  <TextBlock x:Name="TxtDoneStubLabel" Text="OFFICE" Foreground="#FECACA" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
-                  <TextBlock x:Name="TxtDoneStubYear" Text="2024" Foreground="White" FontSize="34" FontWeight="Black" HorizontalAlignment="Center"/>
+                  <TextBlock x:Name="TxtDoneStubLabel" Text="Office" Foreground="#C4000F" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                  <TextBlock x:Name="TxtDoneStubYear" Text="2024" Foreground="#1D1D1F" FontSize="34" FontWeight="Bold" HorizontalAlignment="Center"/>
                 </StackPanel>
               </Border>
-              <Line Grid.Column="1" X1="0" Y1="0" X2="0" Y2="1" Stretch="Fill" Margin="0,20" Stroke="#405776" StrokeThickness="2" StrokeDashArray="2.5 2.5" HorizontalAlignment="Left"/>
-              <Ellipse Grid.ColumnSpan="2" Width="26" Height="26" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="105,-13,0,0"/>
-              <Ellipse Grid.ColumnSpan="2" Width="26" Height="26" Fill="#09111F" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="105,0,0,-13"/>
               <StackPanel Grid.Column="1" Margin="36,28,36,28">
                 <TextBlock x:Name="TxtDoneTitle" Style="{StaticResource H1}" FontSize="32" Text="¡Listo!" Margin="0,0,170,0"/>
                 <TextBlock x:Name="TxtDoneText" Style="{StaticResource Lead}" Text="" Margin="0,8,170,0"/>
@@ -2445,9 +2416,12 @@ $StWindowXaml = @'
                   <TextBlock x:Name="TxtDoneNote" Style="{StaticResource Small}" FontSize="16" Text=""/>
                 </Border>
               </StackPanel>
-              <Border x:Name="DoneStamp" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,30,30,0" CornerRadius="12" BorderBrush="#34D399" BorderThickness="3" Padding="16,6" RenderTransformOrigin="0.5,0.5">
-                <Border.RenderTransform><TransformGroup><ScaleTransform x:Name="DoneStampScale" ScaleX="1" ScaleY="1"/><RotateTransform Angle="-9"/></TransformGroup></Border.RenderTransform>
-                <TextBlock x:Name="TxtDoneStamp" Text="ACTIVADO" FontSize="24" FontWeight="Black" Foreground="#34D399"/>
+              <Border x:Name="DoneStamp" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,32,32,0" CornerRadius="20" Background="#E3F4E7" BorderThickness="0" Padding="16,7" RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform><TransformGroup><ScaleTransform x:Name="DoneStampScale" ScaleX="1" ScaleY="1"/></TransformGroup></Border.RenderTransform>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="15" Foreground="#1D7A3A" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                  <TextBlock x:Name="TxtDoneStamp" Text="Activado" FontSize="18" FontWeight="SemiBold" Foreground="#1D7A3A"/>
+                </StackPanel>
               </Border>
             </Grid>
           </Border>
@@ -2459,15 +2433,15 @@ $StWindowXaml = @'
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
           <StackPanel MaxWidth="840" Margin="40,4,40,18">
             <StackPanel Orientation="Horizontal">
-              <Border Width="56" Height="56" CornerRadius="16" Background="#26F59E0B" VerticalAlignment="Top">
-                <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="24" Foreground="#FCD34D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Border Width="56" Height="56" CornerRadius="16" Background="#FFF4E0" VerticalAlignment="Top">
+                <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="24" Foreground="#A34E00" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
               <TextBlock x:Name="TxtErrTitle" Style="{StaticResource H1}" FontSize="30" Margin="18,0,0,0" VerticalAlignment="Center" MaxWidth="740" Text="No pudimos terminar"/>
             </StackPanel>
             <TextBlock Style="{StaticResource Lead}" Margin="0,12,0,0" Text="No te preocupes: no se borró nada. Puedes reintentar ahora o pedirnos ayuda."/>
-            <Border CornerRadius="16" Background="#17243A" BorderBrush="#80F59E0B" BorderThickness="1.5" Padding="20,16" Margin="0,16,0,0">
+            <Border CornerRadius="16" Background="#FFFFFF" BorderBrush="#00000000" BorderThickness="0" Padding="20,16" Margin="0,16,0,0">
               <TextBox x:Name="TxtErrDetail" IsReadOnly="True" TextWrapping="Wrap" Background="#00000000" BorderThickness="0"
-                       Foreground="#DBE5F1" FontSize="16" MaxHeight="190" VerticalScrollBarVisibility="Auto" Text=""/>
+                       Foreground="#424245" FontSize="16" MaxHeight="190" VerticalScrollBarVisibility="Auto" Text=""/>
             </Border>
             <WrapPanel Margin="0,20,0,0">
               <Button x:Name="BtnErrRetry" Style="{StaticResource BtnPrimary}" Content="Reintentar" Margin="0,0,12,10"/>
@@ -2495,8 +2469,8 @@ $StWindowXaml = @'
               <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
               <StackPanel Margin="8,0,8,8">
                 <TextBlock Text="Cuenta Microsoft 365" FontWeight="SemiBold" FontSize="18" TextWrapping="Wrap"/>
-                <Border x:Name="ChipInstall" CornerRadius="14" Padding="12,5" Margin="0,10,0,0" HorizontalAlignment="Left" Background="#1AF59E0B" BorderBrush="#80F59E0B" BorderThickness="1.5" Visibility="Collapsed">
-                  <TextBlock x:Name="TxtChipInstall" FontSize="14" FontWeight="SemiBold" Foreground="#FCD34D" Text="Office instalándose"/>
+                <Border x:Name="ChipInstall" CornerRadius="14" Padding="12,5" Margin="0,10,0,0" HorizontalAlignment="Left" Background="#FFF8EC" BorderBrush="#F5D19A" BorderThickness="1.5" Visibility="Collapsed">
+                  <TextBlock x:Name="TxtChipInstall" FontSize="14" FontWeight="SemiBold" Foreground="#A34E00" Text="Office instalándose"/>
                 </Border>
                 <Button x:Name="BtnTutProgress" Style="{StaticResource BtnLink}" FontSize="15" Margin="-10,4,0,0" HorizontalAlignment="Left" Visibility="Collapsed" Content="Ver el avance"/>
                 <Button x:Name="BtnTutHome" Style="{StaticResource BtnLink}" FontSize="15" Margin="-10,2,0,0" HorizontalAlignment="Left">
@@ -2532,32 +2506,32 @@ $StWindowXaml = @'
                   </Border>
                 </StackPanel>
               </ScrollViewer>
-              <Border x:Name="TutImageFrame" Grid.Column="1" CornerRadius="16" BorderBrush="#2A3C57" BorderThickness="1.5" Background="#0C1626" Margin="10,0,0,10" Padding="10" VerticalAlignment="Top" HorizontalAlignment="Left" MaxHeight="{Binding ActualHeight, ElementName=TutColumns}" Cursor="Hand" ToolTip="Haz clic para ver la imagen en grande">
+              <Border x:Name="TutImageFrame" Grid.Column="1" CornerRadius="16" BorderBrush="#00000000" BorderThickness="0" Background="#FFFFFF" Margin="10,0,0,10" Padding="10" VerticalAlignment="Top" HorizontalAlignment="Left" MaxHeight="{Binding ActualHeight, ElementName=TutColumns}" Cursor="Hand" ToolTip="Haz clic para ver la imagen en grande">
                 <Grid>
                   <Image x:Name="ImgTut" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality"/>
-                  <Border x:Name="TutImgPager" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8,0,0,8" CornerRadius="10" Background="#E6091220" BorderBrush="#405776" BorderThickness="1" Padding="4" Visibility="Collapsed" Cursor="Arrow">
+                  <Border x:Name="TutImgPager" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8,0,0,8" CornerRadius="10" Background="#F2FFFFFF" BorderBrush="#D2D2D7" BorderThickness="1" Padding="4" Visibility="Collapsed" Cursor="Arrow">
                     <StackPanel Orientation="Horizontal">
                       <Button x:Name="BtnImgPrev" Style="{StaticResource BtnSoft}" MinHeight="34" MinWidth="40" Padding="8,2" ToolTip="Imagen anterior"/>
-                      <TextBlock x:Name="TxtImgCount" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="12,0" Text="1 de 2"/>
+                      <TextBlock x:Name="TxtImgCount" FontSize="15" FontWeight="SemiBold" Foreground="#1D1D1F" VerticalAlignment="Center" Margin="12,0" Text="1 de 2"/>
                       <Button x:Name="BtnImgNext" Style="{StaticResource BtnSoft}" MinHeight="34" MinWidth="40" Padding="8,2" ToolTip="Imagen siguiente"/>
                     </StackPanel>
                   </Border>
-                  <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" CornerRadius="10" Background="#E6091220" BorderBrush="#405776" BorderThickness="1" Padding="10,5" IsHitTestVisible="False">
+                  <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" CornerRadius="10" Background="#F2FFFFFF" BorderBrush="#D2D2D7" BorderThickness="1" Padding="10,5" IsHitTestVisible="False">
                     <StackPanel Orientation="Horizontal">
-                      <TextBlock Text="&#xE71E;" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                      <TextBlock Text="Ampliar" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                      <TextBlock Text="&#xE71E;" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="#1D1D1F" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                      <TextBlock Text="Ampliar" FontSize="15" FontWeight="SemiBold" Foreground="#1D1D1F" VerticalAlignment="Center"/>
                     </StackPanel>
                   </Border>
                 </Grid>
               </Border>
             </Grid>
-            <Border Grid.Row="1" BorderBrush="#2A3C57" BorderThickness="0,1,0,0" Padding="0,14,0,0">
+            <Border Grid.Row="1" BorderBrush="#E5E5EA" BorderThickness="0,1,0,0" Padding="0,14,0,0">
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                   <TextBlock x:Name="TxtTutProgress" Style="{StaticResource Small}" FontSize="16" Margin="0,0,0,8" Text=""/>
-                  <Border Height="10" CornerRadius="5" Background="#20304A">
-                    <Border x:Name="TutProgFill" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource RedGrad}"/>
+                  <Border Height="10" CornerRadius="5" Background="#E8E8ED">
+                    <Border x:Name="TutProgFill" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource Ink}"/>
                   </Border>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -2582,10 +2556,10 @@ $StWindowXaml = @'
     </Grid>
 
     <!-- Pie -->
-    <Border Grid.Row="3" Background="#0C1626" BorderBrush="#2A3C57" BorderThickness="0,1,0,0" Padding="0,4">
+    <Border Grid.Row="3" Background="#FFFFFF" BorderBrush="#E5E5EA" BorderThickness="0,1,0,0" Padding="0,4">
       <Grid Margin="24,0">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="¿Dudas?" Foreground="#DBE5F1" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <TextBlock Text="¿Dudas?" Foreground="#424245" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0"/>
           <Button x:Name="BtnHelpWa" Style="{StaticResource BtnWa}" MinHeight="48" Padding="18,6" FontSize="16">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE8BD;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -2594,7 +2568,7 @@ $StWindowXaml = @'
           </Button>
           <Button x:Name="BtnHelpCenter" Style="{StaticResource BtnLink}" FontSize="16" Margin="10,0,0,0" Content="Centro de Ayuda"/>
         </StackPanel>
-        <TextBlock x:Name="TxtVersion" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#AEBDD0" FontSize="14" Text="SafeTech SpA"/>
+        <TextBlock x:Name="TxtVersion" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#6E6E73" FontSize="14" Text="SafeTech SpA"/>
       </Grid>
     </Border>
   </Grid>
@@ -2607,19 +2581,18 @@ $StDialogXaml = @'
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SafeTech" SizeToContent="WidthAndHeight" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner" FontFamily="Segoe UI Variable Text, Segoe UI"
-        FontSize="17" Foreground="#F8FAFC" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
+        FontSize="17" Foreground="#1D1D1F" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
   <Window.Resources>
     __RESOURCES__
   </Window.Resources>
-  <Border x:Name="DlgCard" Margin="24" CornerRadius="24" Background="#111C2F" BorderBrush="#405776" BorderThickness="1.5" MinWidth="480" MaxWidth="640">
-    <Border.Effect><DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.55"/></Border.Effect>
+  <Border x:Name="DlgCard" Margin="24" CornerRadius="24" Background="#FFFFFF" BorderBrush="#E5E5EA" BorderThickness="1" MinWidth="480" MaxWidth="640">
+    <Border.Effect><DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.18"/></Border.Effect>
     <Grid>
-      <Border Height="2" VerticalAlignment="Top" Margin="40,0" Background="{StaticResource TopLine}"/>
       <StackPanel Margin="30,28,30,26">
         <Grid x:Name="DlgDrag" Background="#00000000">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <Border x:Name="DlgIconBg" Width="52" Height="52" CornerRadius="16" Background="#262563EB" VerticalAlignment="Top">
-            <TextBlock x:Name="DlgIcon" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="#93C5FD" HorizontalAlignment="Center" VerticalAlignment="Center" Text="&#xE946;"/>
+          <Border x:Name="DlgIconBg" Width="52" Height="52" CornerRadius="16" Background="#E5F0FC" VerticalAlignment="Top">
+            <TextBlock x:Name="DlgIcon" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="#0066CC" HorizontalAlignment="Center" VerticalAlignment="Center" Text="&#xE946;"/>
           </Border>
           <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center">
             <TextBlock x:Name="DlgKicker" Visibility="Collapsed" Text=""/>
@@ -3014,8 +2987,8 @@ function Set-StSound {
     $St.SoundOn = $On
     $St.UI.TxtSound.Text = $(if ($On) { 'Sonido activado' } else { 'Sonido apagado' })
     $St.UI.TxtSoundIcon.Text = [string][char]$(if ($On) { 0xE767 } else { 0xE74F })
-    # Verde = sonido activado; gris = apagado (colores sólidos distintos para cada estado).
-    $St.UI.BtnSound.Background = (New-Object System.Windows.Media.BrushConverter).ConvertFromString($(if ($On) { '#059669' } else { '#475569' }))
+    # Píldora gris; el ícono va verde con sonido y gris sin sonido.
+    $St.UI.TxtSoundIcon.Foreground = (New-Object System.Windows.Media.BrushConverter).ConvertFromString($(if ($On) { '#248A3D' } else { '#6E6E73' }))
     if (-not $On -and $St.VoicePlayer) { try { $St.VoicePlayer.Stop() } catch { } }
     if (-not $Save) { return }
     $mark = Join-Path $StConfig.DataDir 'sonido-apagado'
@@ -3094,10 +3067,12 @@ function Set-StBtn {
 }
 
 function Set-StChoice {
-    # Opción elegida = verde sólido; no elegida = azul pizarra sólido.
+    # Opción elegida = negro con texto blanco; no elegida = gris claro (selección = negro, como la tienda).
     param($Button, [bool]$Selected)
+    $conv = New-Object System.Windows.Media.BrushConverter
     $Button.Style = $St.Window.FindResource('BtnSolid')
-    $Button.Background = (New-Object System.Windows.Media.BrushConverter).ConvertFromString($(if ($Selected) { '#059669' } else { '#3B4F6E' }))
+    $Button.Background = $conv.ConvertFromString($(if ($Selected) { '#1D1D1F' } else { '#E8E8ED' }))
+    $Button.Foreground = $conv.ConvertFromString($(if ($Selected) { '#FFFFFF' } else { '#1D1D1F' }))
 }
 
 function Show-StWindowFront {
@@ -3121,21 +3096,21 @@ function Set-StJourney {
     for ($i = 1; $i -le 3; $i++) {
         $dot = $ui["JDot$i"]; $num = $ui["JNum$i"]; $lbl = $ui["JLbl$i"]
         if ($i -lt $Stage) {
-            $dot.Background = $conv.ConvertFromString('#059669'); $dot.BorderBrush = $conv.ConvertFromString('#059669')
+            $dot.Background = $conv.ConvertFromString('#248A3D'); $dot.BorderBrush = $conv.ConvertFromString('#248A3D')
             $num.Text = [string][char]0xE73E; $num.FontFamily = 'Segoe Fluent Icons, Segoe MDL2 Assets'; $num.FontSize = 14
-            $num.Foreground = $conv.ConvertFromString('#FFFFFF'); $lbl.Foreground = $conv.ConvertFromString('#C9D5E3'); $lbl.FontWeight = 'Normal'
+            $num.Foreground = $conv.ConvertFromString('#FFFFFF'); $lbl.Foreground = $conv.ConvertFromString('#424245'); $lbl.FontWeight = 'Normal'
         } elseif ($i -eq $Stage) {
-            $dot.Background = $St.Window.FindResource('RedGrad'); $dot.BorderBrush = $conv.ConvertFromString('#DC2626')
+            $dot.Background = $St.Window.FindResource('Ink'); $dot.BorderBrush = $conv.ConvertFromString('#1D1D1F')
             $num.Text = [string]$i; $num.FontFamily = 'Segoe UI'; $num.FontSize = 16
-            $num.Foreground = $conv.ConvertFromString('#FFFFFF'); $lbl.Foreground = $conv.ConvertFromString('#F8FAFC'); $lbl.FontWeight = 'SemiBold'
+            $num.Foreground = $conv.ConvertFromString('#FFFFFF'); $lbl.Foreground = $conv.ConvertFromString('#1D1D1F'); $lbl.FontWeight = 'SemiBold'
         } else {
-            $dot.Background = $conv.ConvertFromString('#00000000'); $dot.BorderBrush = $conv.ConvertFromString('#8FA3BE')
+            $dot.Background = $conv.ConvertFromString('#00000000'); $dot.BorderBrush = $conv.ConvertFromString('#86868B')
             $num.Text = [string]$i; $num.FontFamily = 'Segoe UI'; $num.FontSize = 16
-            $num.Foreground = $conv.ConvertFromString('#AEBDD0'); $lbl.Foreground = $conv.ConvertFromString('#AEBDD0'); $lbl.FontWeight = 'Normal'
+            $num.Foreground = $conv.ConvertFromString('#6E6E73'); $lbl.Foreground = $conv.ConvertFromString('#6E6E73'); $lbl.FontWeight = 'Normal'
         }
     }
-    $ui.JLine1.Background = $conv.ConvertFromString($(if ($Stage -gt 1) { '#059669' } else { '#405776' }))
-    $ui.JLine2.Background = $conv.ConvertFromString($(if ($Stage -gt 2) { '#059669' } else { '#405776' }))
+    $ui.JLine1.Background = $conv.ConvertFromString($(if ($Stage -gt 1) { '#248A3D' } else { '#D2D2D7' }))
+    $ui.JLine2.Background = $conv.ConvertFromString($(if ($Stage -gt 2) { '#248A3D' } else { '#D2D2D7' }))
 }
 
 function Update-StGuide {
@@ -3232,12 +3207,12 @@ function Show-StDialog {
     $xaml = $StDialogXaml.Replace('__RESOURCES__', $StResXaml)
     $dlg = [Windows.Markup.XamlReader]::Parse($xaml)
     $look = @{
-        info     = @('#262563EB', '#93C5FD', [char]0xE946)
-        success  = @('#26059669', '#6EE7B7', [char]0xE73E)
-        warn     = @('#26F59E0B', '#FCD34D', [char]0xE7BA)
-        error    = @('#26DC2626', '#FCA5A5', [char]0xEA39)
-        question = @('#262563EB', '#93C5FD', [char]0xE9CE)
-        key      = @('#26DC2626', '#FCA5A5', [char]0xE8D7)
+        info     = @('#E5F0FC', '#0066CC', [char]0xE946)
+        success  = @('#E3F4E7', '#1D7A3A', [char]0xE73E)
+        warn     = @('#FFF4E0', '#A34E00', [char]0xE7BA)
+        error    = @('#FDE7E9', '#C4000F', [char]0xEA39)
+        question = @('#E5F0FC', '#0066CC', [char]0xE9CE)
+        key      = @('#FDE7E9', '#C4000F', [char]0xE8D7)
     }[$Kind]
     $conv = New-Object System.Windows.Media.BrushConverter
     $dlg.FindName('DlgIconBg').Background = $conv.ConvertFromString($look[0])
@@ -3309,20 +3284,20 @@ function Show-StDialog {
 $StViewerXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SafeTech - Imagen" WindowStyle="None" AllowsTransparency="True" Background="#F2050B16"
+        Title="SafeTech - Imagen" WindowStyle="None" AllowsTransparency="True" Background="#F2F5F5F7"
         ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner" WindowState="Maximized"
-        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="17" Foreground="#F8FAFC" UseLayoutRounding="True">
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="17" Foreground="#1D1D1F" UseLayoutRounding="True">
   <Window.Resources>
     __RESOURCES__
   </Window.Resources>
   <Grid>
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-    <Border Background="#E6091220" BorderBrush="#2A3C57" BorderThickness="0,0,0,1" Padding="24,12">
+    <Border Background="#F2FFFFFF" BorderBrush="#E5E5EA" BorderThickness="0,0,0,1" Padding="24,12">
       <Grid>
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel VerticalAlignment="Center">
           <TextBlock FontSize="18" FontWeight="SemiBold" Text="Imagen ampliada"/>
-          <TextBlock FontSize="15" Foreground="#AEBDD0" Margin="0,2,0,0" TextWrapping="Wrap" Text="Acerca con la rueda del mouse o con + y −. Arrastra para moverte. Doble clic para ajustar. Esc para cerrar."/>
+          <TextBlock FontSize="15" Foreground="#6E6E73" Margin="0,2,0,0" TextWrapping="Wrap" Text="Acerca con la rueda del mouse o con + y −. Arrastra para moverte. Doble clic para ajustar. Esc para cerrar."/>
         </StackPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
           <Button x:Name="BtnOut" Style="{StaticResource BtnSoft}" MinWidth="56" Margin="0,0,8,0" ToolTip="Alejar"/>
@@ -3447,7 +3422,7 @@ function New-StDialogField {
     if ($Hint) {
         $h = New-Object System.Windows.Controls.TextBlock
         $h.Text = $Hint
-        $h.Foreground = '#AEBDD0'
+        $h.Foreground = '#6E6E73'
         $h.FontSize = 16
         $h.TextWrapping = 'Wrap'
         $h.Margin = '2,8,0,0'
@@ -3544,12 +3519,12 @@ function Initialize-StSteps {
     $St.StepOrder = $Ids
     $St.Sync.Steps.Clear()
     $St.StepSummary = New-StXamlElement @'
-<Border CornerRadius="14" Padding="14,10" Margin="0,0,0,6" Background="#12059669" BorderBrush="#4D059669" BorderThickness="1" Visibility="Collapsed">
+<Border CornerRadius="14" Padding="14,10" Margin="0,0,0,6" Background="#F0F9F2" BorderBrush="#BFE3C8" BorderThickness="1" Visibility="Collapsed">
   <StackPanel Orientation="Horizontal">
-    <Border Width="32" Height="32" CornerRadius="16" Background="#059669">
+    <Border Width="32" Height="32" CornerRadius="16" Background="#248A3D">
       <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
-    <TextBlock x:Name="T" Foreground="#DBE5F1" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,0,0"/>
+    <TextBlock x:Name="T" Foreground="#424245" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,0,0"/>
   </StackPanel>
 </Border>
 '@
@@ -3565,10 +3540,10 @@ function Initialize-StSteps {
   <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Grid Width="32" Height="32" VerticalAlignment="Top">
-      <Ellipse x:Name="Ring" Stroke="#8FA3BE" StrokeThickness="2" Fill="#00000000"/>
-      <TextBlock x:Name="Num" Text="$n" Foreground="#AEBDD0" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Ellipse x:Name="Ring" Stroke="#86868B" StrokeThickness="2" Fill="#00000000"/>
+      <TextBlock x:Name="Num" Text="$n" Foreground="#6E6E73" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
       <TextBlock x:Name="Glyph" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
-      <Path x:Name="Spin" Width="32" Height="32" Data="M 16,1.5 A 14.5,14.5 0 0 1 30.5,16" Stroke="#DC2626" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
+      <Path x:Name="Spin" Width="32" Height="32" Data="M 16,1.5 A 14.5,14.5 0 0 1 30.5,16" Stroke="#1D1D1F" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
         <Path.RenderTransform><RotateTransform Angle="0"/></Path.RenderTransform>
         <Path.Triggers>
           <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -3580,8 +3555,8 @@ function Initialize-StSteps {
       </Path>
     </Grid>
     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-      <TextBlock x:Name="Title" Foreground="#AEBDD0" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
-      <TextBlock x:Name="Sub" Foreground="#C9D5E3" FontSize="15" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
+      <TextBlock x:Name="Title" Foreground="#6E6E73" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Sub" Foreground="#424245" FontSize="15" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
     </StackPanel>
   </Grid>
 </Border>
@@ -3593,7 +3568,7 @@ function Initialize-StSteps {
         $St.Sync.Steps[$id] = 'pending'
     }
     $St.StepMore = New-StXamlElement @'
-<TextBlock Foreground="#AEBDD0" FontSize="16" Margin="62,4,0,0" Visibility="Collapsed"/>
+<TextBlock Foreground="#6E6E73" FontSize="16" Margin="62,4,0,0" Visibility="Collapsed"/>
 '@
     [void]$St.UI.StackSteps.Children.Add($St.StepMore)
     Update-StStepLayout
@@ -3611,34 +3586,34 @@ function Update-StStepRow {
     $spin = $row.FindName('Spin'); $title = $row.FindName('Title'); $sub = $row.FindName('Sub')
     $spin.Visibility = 'Collapsed'; $glyph.Visibility = 'Collapsed'; $num.Visibility = 'Visible'; $sub.Visibility = 'Collapsed'
     $row.Background = $conv.ConvertFromString('#00000000'); $row.BorderBrush = $conv.ConvertFromString('#00000000')
-    $ring.Fill = $conv.ConvertFromString('#00000000'); $ring.Stroke = $conv.ConvertFromString('#8FA3BE')
-    $title.Foreground = $conv.ConvertFromString('#AEBDD0'); $sub.Text = $r.Sub
+    $ring.Fill = $conv.ConvertFromString('#00000000'); $ring.Stroke = $conv.ConvertFromString('#86868B')
+    $title.Foreground = $conv.ConvertFromString('#6E6E73'); $sub.Text = $r.Sub
     switch ($State) {
         'running' {
-            $spin.Visibility = 'Visible'; $num.Foreground = $conv.ConvertFromString('#FCA5A5'); $sub.Visibility = 'Visible'
-            $ring.Stroke = $conv.ConvertFromString('#405776')
-            $row.Background = $conv.ConvertFromString('#17243A'); $row.BorderBrush = $conv.ConvertFromString('#405776')
-            $title.Foreground = $conv.ConvertFromString('#F8FAFC')
+            $spin.Visibility = 'Visible'; $num.Foreground = $conv.ConvertFromString('#1D1D1F'); $sub.Visibility = 'Visible'
+            $ring.Stroke = $conv.ConvertFromString('#D2D2D7')
+            $row.Background = $conv.ConvertFromString('#FFFFFF'); $row.BorderBrush = $conv.ConvertFromString('#D2D2D7')
+            $title.Foreground = $conv.ConvertFromString('#1D1D1F')
         }
         'done' {
             $num.Visibility = 'Collapsed'; $glyph.Visibility = 'Visible'; $glyph.Text = [string][char]0xE73E
             $glyph.Foreground = $conv.ConvertFromString('#FFFFFF')
-            $ring.Fill = $conv.ConvertFromString('#059669'); $ring.Stroke = $conv.ConvertFromString('#059669')
-            $title.Foreground = $conv.ConvertFromString('#DBE5F1')
+            $ring.Fill = $conv.ConvertFromString('#248A3D'); $ring.Stroke = $conv.ConvertFromString('#248A3D')
+            $title.Foreground = $conv.ConvertFromString('#424245')
         }
         'skip' {
             $num.Visibility = 'Collapsed'; $glyph.Visibility = 'Visible'; $glyph.Text = [string][char]0xE73E
             $glyph.Foreground = $conv.ConvertFromString('#FFFFFF')
-            $ring.Fill = $conv.ConvertFromString('#059669'); $ring.Stroke = $conv.ConvertFromString('#059669')
+            $ring.Fill = $conv.ConvertFromString('#248A3D'); $ring.Stroke = $conv.ConvertFromString('#248A3D')
             $sub.Text = 'No hizo falta'
         }
         'error' {
             $num.Visibility = 'Collapsed'; $glyph.Visibility = 'Visible'; $glyph.Text = [string][char]0xE711
             $glyph.Foreground = $conv.ConvertFromString('#FFFFFF'); $sub.Visibility = 'Visible'
-            $ring.Fill = $conv.ConvertFromString('#B45309'); $ring.Stroke = $conv.ConvertFromString('#B45309')
-            $title.Foreground = $conv.ConvertFromString('#FCD34D')
+            $ring.Fill = $conv.ConvertFromString('#C25E00'); $ring.Stroke = $conv.ConvertFromString('#C25E00')
+            $title.Foreground = $conv.ConvertFromString('#A34E00')
         }
-        default { $num.Foreground = $conv.ConvertFromString('#AEBDD0') }
+        default { $num.Foreground = $conv.ConvertFromString('#6E6E73') }
     }
     Update-StStepLayout
 }
@@ -3807,9 +3782,9 @@ function Show-StDataPage {
 function Set-StStub {
     param($Label, $Year, $Product)
     if (-not $Product) { return }
-    if ($Product.Id -eq 'uninstall') { $Label.Text = 'QUITAR'; $Year.Text = [string][char]0x2715; return }
-    if ($Product.Id -eq '365') { $Label.Text = 'MICROSOFT'; $Year.Text = '365' }
-    else { $Label.Text = 'OFFICE'; $Year.Text = $Product.Year }
+    if ($Product.Id -eq 'uninstall') { $Label.Text = 'Quitar'; $Year.Text = [string][char]0x2715; return }
+    if ($Product.Id -eq '365') { $Label.Text = 'Microsoft'; $Year.Text = '365' }
+    else { $Label.Text = 'Office'; $Year.Text = $Product.Year }
 }
 
 function Invoke-StPaste {
@@ -3836,14 +3811,14 @@ function Update-StDataValidity {
     $conv = New-Object System.Windows.Media.BrushConverter
     if ($St.UI.InKey.Text.Length -eq 0) {
         $St.UI.TxtKeyHint.Text = '25 letras y números. Los guiones se agregan solos.'
-        $St.UI.TxtKeyHint.Foreground = $conv.ConvertFromString('#AEBDD0')
+        $St.UI.TxtKeyHint.Foreground = $conv.ConvertFromString('#6E6E73')
     } elseif ($keyOk) {
         $St.UI.TxtKeyHint.Text = 'Clave completa.'
-        $St.UI.TxtKeyHint.Foreground = $conv.ConvertFromString('#6EE7B7')
+        $St.UI.TxtKeyHint.Foreground = $conv.ConvertFromString('#1D7A3A')
     } else {
         $n = ($St.UI.InKey.Text -replace '[^A-Za-z0-9]', '').Length
         $St.UI.TxtKeyHint.Text = "Llevas $n de 25 caracteres."
-        $St.UI.TxtKeyHint.Foreground = $conv.ConvertFromString('#AEBDD0')
+        $St.UI.TxtKeyHint.Foreground = $conv.ConvertFromString('#6E6E73')
     }
 }
 
@@ -3854,10 +3829,10 @@ function Set-StCodeChip {
     $conv = New-Object System.Windows.Media.BrushConverter
     if ($State -eq 'empty') { $chip.Visibility = 'Collapsed'; Update-StDataValidity; return }
     $colors = @{
-        valid    = @('#1F059669', '#66059669', '#6EE7B7')
-        invalid  = @('#26DC2626', '#66DC2626', '#FCA5A5')
-        unknown  = @('#26F59E0B', '#66F59E0B', '#FCD34D')
-        checking = @('#20304A', '#405776', '#DBE5F1')
+        valid    = @('#E3F4E7', '#A8D9B4', '#1D7A3A')
+        invalid  = @('#FDE7E9', '#F5B5BB', '#C4000F')
+        unknown  = @('#FFF4E0', '#F5D19A', '#A34E00')
+        checking = @('#E8E8ED', '#D2D2D7', '#424245')
     }[$State]
     $chip.Background = $conv.ConvertFromString($colors[0])
     $chip.BorderBrush = $conv.ConvertFromString($colors[1])
@@ -3914,7 +3889,7 @@ function Show-StConfirmPage {
     $others = @($state.Friendly)
     $setDetected = {
         param($kind, $title, $text)
-        $map = @{ ok = @('#26059669', '#6EE7B7', [char]0xE73E); warn = @('#26F59E0B', '#FCD34D', [char]0xE7BA); info = @('#262563EB', '#93C5FD', [char]0xE946) }[$kind]
+        $map = @{ ok = @('#E3F4E7', '#1D7A3A', [char]0xE73E); warn = @('#FFF4E0', '#A34E00', [char]0xE7BA); info = @('#E5F0FC', '#0066CC', [char]0xE946) }[$kind]
         $ui.DetectedIconBg.Background = $conv.ConvertFromString($map[0])
         $ui.DetectedIcon.Foreground = $conv.ConvertFromString($map[1])
         $ui.DetectedIcon.Text = [string]$map[2]
@@ -3980,10 +3955,10 @@ function Show-StConfirmPage {
         $row = New-StXamlElement @"
 <Grid Margin="0,0,0,8">
   <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Border Width="34" Height="34" CornerRadius="10" Background="#20304A" VerticalAlignment="Top">
-    <TextBlock x:Name="I" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="#C9D5E3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+  <Border Width="34" Height="34" CornerRadius="10" Background="#E8E8ED" VerticalAlignment="Top">
+    <TextBlock x:Name="I" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="#424245" HorizontalAlignment="Center" VerticalAlignment="Center"/>
   </Border>
-  <TextBlock Grid.Column="1" x:Name="T" Foreground="#DBE5F1" FontSize="17" TextWrapping="Wrap" LineHeight="26" VerticalAlignment="Center" Margin="0,3,0,0"/>
+  <TextBlock Grid.Column="1" x:Name="T" Foreground="#424245" FontSize="17" TextWrapping="Wrap" LineHeight="26" VerticalAlignment="Center" Margin="0,3,0,0"/>
 </Grid>
 "@
         $row.FindName('I').Text = [string][char][Convert]::ToInt32($parts[0], 16)
@@ -4042,9 +4017,9 @@ function Start-StInstallFlow {
             $St.UI.BtnTutProgress.Visibility = 'Collapsed'
             $St.UI.BtnTutHome.Visibility = 'Visible'
             $conv = New-Object System.Windows.Media.BrushConverter
-            $St.UI.ChipInstall.Background = $conv.ConvertFromString('#1F059669')
-            $St.UI.ChipInstall.BorderBrush = $conv.ConvertFromString('#66059669')
-            $St.UI.TxtChipInstall.Foreground = $conv.ConvertFromString('#6EE7B7')
+            $St.UI.ChipInstall.Background = $conv.ConvertFromString('#E3F4E7')
+            $St.UI.ChipInstall.BorderBrush = $conv.ConvertFromString('#A8D9B4')
+            $St.UI.TxtChipInstall.Foreground = $conv.ConvertFromString('#1D7A3A')
             $msg = 'Ahora conecta la cuenta que te entregó SafeTech. Te mostraremos qué hacer en cada paso.'
             if ($St.Tut.Started) { $msg = 'Ya puedes continuar el tutorial: abre Word e inicia sesión con tu cuenta.' }
             [void](Show-StDialog -Kind 'success' -Kicker 'Instalación lista' -Title 'Microsoft 365 quedó instalado' -Message $msg -Buttons @('Continuar con el tutorial'))
@@ -4183,28 +4158,28 @@ function Confirm-StFlow {
 }
 
 $StAboutSections = @(
-    @{ Icon = [char]0xE72E; Color = '#6EE7B7'; Title = 'No es un instalador pirata'
+    @{ Icon = [char]0xE72E; Color = '#1D7A3A'; Title = 'No es un instalador pirata'
        Text = 'Este instalador **no usa cracks, activadores KMS ni programas que modifiquen Windows u Office**. Solo instala y activa Office con tu licencia, igual que lo haría un técnico a mano. Su código es público y cualquiera puede revisarlo en GitHub.' },
-    @{ Icon = [char]0xE896; Color = '#93C5FD'; Title = 'Office se descarga directo desde Microsoft'
+    @{ Icon = [char]0xE896; Color = '#0066CC'; Title = 'Office se descarga directo desde Microsoft'
        Text = 'Usamos la **Herramienta de implementación de Office (ODT)**, la misma que usan empresas y técnicos para instalar Office. Se descarga desde los servidores de Microsoft y el instalador **comprueba su firma digital de Microsoft** antes de usarla. Office llega **original, sin archivos modificados**.' },
-    @{ Icon = [char]0xE8D7; Color = '#FCA5A5'; Title = 'Se activa con los métodos oficiales de Microsoft'
+    @{ Icon = [char]0xE8D7; Color = '#C4000F'; Title = 'Se activa con los métodos oficiales de Microsoft'
        Text = '**Office 2021 y 2024:** se registra tu clave de producto con la herramienta de licencias que trae Office. Primero se intenta la activación en línea y, si la clave lo requiere, la **activación por teléfono de Microsoft**: Office genera un ID de instalación y se ingresa un ID de confirmación. En vez de que tú llames y dictes números, el instalador obtiene ese ID con tu código SafeTech y lo ingresa por ti. Microsoft valida el ID antes de activar.' + "`n`n" + '**Microsoft 365:** inicias sesión en los servidores de Microsoft con la cuenta que te entregamos; el tutorial te guía paso a paso.' },
-    @{ Icon = [char]0xE8B7; Color = '#FCD34D'; Title = 'Qué cambia en tu computador'
+    @{ Icon = [char]0xE8B7; Color = '#A34E00'; Title = 'Qué cambia en tu computador'
        Text = 'Antes de empezar se crea un **punto de restauración de Windows**. Se desinstalan las versiones anteriores de Office para evitar conflictos. **Tus documentos y archivos personales no se tocan.** Al terminar no queda ningún programa de SafeTech funcionando en segundo plano; solo un registro del proceso en C:\ProgramData\SafeTech.' },
-    @{ Icon = [char]0xE7EF; Color = '#AEBDD0'; Title = '¿Por qué pide permisos de administrador?'
+    @{ Icon = [char]0xE7EF; Color = '#6E6E73'; Title = '¿Por qué pide permisos de administrador?'
        Text = 'Instalar o desinstalar Office y registrar su licencia siempre requiere permisos de administrador, también cuando lo haces a mano. Por eso Windows te pregunta si permites los cambios.' },
-    @{ Icon = [char]0xE7BA; Color = '#FCD34D'; Title = 'Si Windows o tu antivirus muestran un aviso'
+    @{ Icon = [char]0xE7BA; Color = '#A34E00'; Title = 'Si Windows o tu antivirus muestran un aviso'
        Text = 'El aviso «Windows protegió su PC» significa **«no conozco a este autor»**, no «encontré un virus»: aparece con programas que no tienen una firma digital de pago. Los antivirus también pueden desconfiar porque el instalador descarga, desinstala y registra licencias, igual que haría un técnico. Puedes comprobar el archivo tú mismo con su huella SHA-256 y en VirusTotal: lo explicamos en «¿Windows o tu antivirus avisan?», abajo. **Nunca desactives tu antivirus**: si te bloquea, escríbenos.' }
 )
 
 $StWelcomeCards = @(
-    @{ Icon = [char]0xE896; Color = '#6EE7B7'; Back = '#26059669'; Title = 'Office original de Microsoft'
+    @{ Icon = [char]0xE896; Color = '#1D7A3A'; Back = '#E3F4E7'; Title = 'Office original de Microsoft'
        Text = 'Se descarga directo desde Microsoft, sin cambios ni archivos modificados.' },
-    @{ Icon = [char]0xE72E; Color = '#6EE7B7'; Back = '#26059669'; Title = 'Nada pirata'
+    @{ Icon = [char]0xE72E; Color = '#1D7A3A'; Back = '#E3F4E7'; Title = 'Nada pirata'
        Text = 'No usamos cracks ni activadores. Solo tu licencia, como lo haría un técnico.' },
-    @{ Icon = [char]0xE8D7; Color = '#FCA5A5'; Back = '#26DC2626'; Title = 'Se activa con tu código'
+    @{ Icon = [char]0xE8D7; Color = '#C4000F'; Back = '#FDE7E9'; Title = 'Se activa con tu código'
        Text = 'Con tu clave y tu código SafeTech activamos Office por ti. No copias números.' },
-    @{ Icon = [char]0xE8B7; Color = '#93C5FD'; Back = '#262563EB'; Title = 'Tus archivos no se tocan'
+    @{ Icon = [char]0xE8B7; Color = '#0066CC'; Back = '#E5F0FC'; Title = 'Tus archivos no se tocan'
        Text = 'Tus documentos, fotos y programas quedan igual que antes.' }
 )
 
@@ -4213,14 +4188,14 @@ function Show-StAbout {
     $panel = New-StXamlElement @'
 <StackPanel>
   <UniformGrid x:Name="Cards" Columns="2"/>
-  <Border CornerRadius="14" Background="#1AF59E0B" BorderBrush="#80F59E0B" BorderThickness="1.5" Padding="18,12" Margin="0,4,0,0">
+  <Border CornerRadius="14" Background="#FFF8EC" BorderBrush="#F5D19A" BorderThickness="1.5" Padding="18,12" Margin="0,4,0,0">
     <Grid>
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-      <TextBlock Text="&#xE7EF;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="20" Foreground="#FCD34D" VerticalAlignment="Center" Margin="0,0,14,0"/>
-      <TextBlock Grid.Column="1" FontSize="17" Foreground="#F8FAFC" TextWrapping="Wrap" VerticalAlignment="Center">Windows te pedirá permiso para hacer cambios: responde <Bold>«Sí»</Bold>. Es normal.</TextBlock>
+      <TextBlock Text="&#xE7EF;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="20" Foreground="#A34E00" VerticalAlignment="Center" Margin="0,0,14,0"/>
+      <TextBlock Grid.Column="1" FontSize="17" Foreground="#1D1D1F" TextWrapping="Wrap" VerticalAlignment="Center">Windows te pedirá permiso para hacer cambios: responde <Bold>«Sí»</Bold>. Es normal.</TextBlock>
     </Grid>
   </Border>
-  <TextBlock Text="SafeTech es un revendedor independiente, no afiliado a Microsoft. Microsoft y Office son marcas de Microsoft Corporation." FontSize="15" Foreground="#AEBDD0" TextWrapping="Wrap" Margin="2,12,0,0"/>
+  <TextBlock Text="SafeTech es un revendedor independiente, no afiliado a Microsoft. Microsoft y Office son marcas de Microsoft Corporation." FontSize="15" Foreground="#6E6E73" TextWrapping="Wrap" Margin="2,12,0,0"/>
 </StackPanel>
 '@
     $cards = $panel.FindName('Cards')
@@ -4228,15 +4203,15 @@ function Show-StAbout {
     foreach ($c in $StWelcomeCards) {
         $m = $(if ($i % 2 -eq 0) { '0,0,7,14' } else { '7,0,0,14' })
         $row = New-StXamlElement @"
-<Border CornerRadius="16" Background="#17243A" BorderBrush="#2A3C57" BorderThickness="1.5" Padding="18,16" Margin="$m">
+<Border CornerRadius="16" Background="#FFFFFF" BorderBrush="#E5E5EA" BorderThickness="1.5" Padding="18,16" Margin="$m">
   <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Border Width="52" Height="52" CornerRadius="26" Background="$($c.Back)" VerticalAlignment="Top">
       <TextBlock x:Name="Ico" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="22" Foreground="$($c.Color)" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
     <StackPanel Grid.Column="1" Margin="16,0,0,0">
-      <TextBlock x:Name="Ttl" Foreground="#F8FAFC" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
-      <TextBlock x:Name="Txt" Foreground="#C9D5E3" FontSize="17" TextWrapping="Wrap" LineHeight="24" Margin="0,4,0,0"/>
+      <TextBlock x:Name="Ttl" Foreground="#1D1D1F" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Txt" Foreground="#424245" FontSize="17" TextWrapping="Wrap" LineHeight="24" Margin="0,4,0,0"/>
     </StackPanel>
   </Grid>
 </Border>
@@ -4263,15 +4238,15 @@ function Show-StAboutDetails {
     $list = $panel.FindName('List')
     foreach ($sec in $StAboutSections) {
         $row = New-StXamlElement @"
-<Border CornerRadius="14" Background="#0C1626" BorderBrush="#2A3C57" BorderThickness="1" Padding="16,14" Margin="0,0,0,10">
+<Border CornerRadius="14" Background="#F5F5F7" BorderBrush="#E5E5EA" BorderThickness="1" Padding="16,14" Margin="0,0,0,10">
   <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <Border Width="34" Height="34" CornerRadius="10" Background="#20304A" VerticalAlignment="Top">
+    <Border Width="34" Height="34" CornerRadius="10" Background="#E8E8ED" VerticalAlignment="Top">
       <TextBlock x:Name="Ico" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="$($sec.Color)" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
     <StackPanel Grid.Column="1">
-      <TextBlock x:Name="Ttl" Foreground="#F8FAFC" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,6"/>
-      <TextBlock x:Name="Txt" Foreground="#DBE5F1" FontSize="16" TextWrapping="Wrap" LineHeight="23"/>
+      <TextBlock x:Name="Ttl" Foreground="#1D1D1F" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,6"/>
+      <TextBlock x:Name="Txt" Foreground="#424245" FontSize="16" TextWrapping="Wrap" LineHeight="23"/>
     </StackPanel>
   </Grid>
 </Border>
@@ -4292,11 +4267,11 @@ function Confirm-StReportContents {
     # Antes de crear el informe, el cliente ve qué contiene y qué se oculta.
     $panel = New-StXamlElement @'
 <StackPanel Margin="0,4,0,0">
-  <TextBlock Foreground="#DBE5F1" FontSize="17" FontWeight="SemiBold" Text="Incluye:"/>
-  <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="El registro de lo que hizo el instalador, la versión de Windows, el espacio libre, qué Office hay instalado, el estado de las licencias y los registros de instalación de Microsoft."/>
-  <TextBlock Foreground="#6EE7B7" FontSize="17" FontWeight="SemiBold" Text="Se oculta:"/>
-  <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="Tu clave de producto (solo quedan los 5 últimos caracteres), tu código SafeTech, tu nombre de usuario de Windows, el nombre del computador y cualquier correo electrónico."/>
-  <TextBlock Foreground="#AEBDD0" FontSize="15" TextWrapping="Wrap" Text="No incluye tus documentos, fotos ni contraseñas. El archivo queda en tu Escritorio y solo se envía si tú lo mandas."/>
+  <TextBlock Foreground="#424245" FontSize="17" FontWeight="SemiBold" Text="Incluye:"/>
+  <TextBlock Foreground="#424245" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="El registro de lo que hizo el instalador, la versión de Windows, el espacio libre, qué Office hay instalado, el estado de las licencias y los registros de instalación de Microsoft."/>
+  <TextBlock Foreground="#1D7A3A" FontSize="17" FontWeight="SemiBold" Text="Se oculta:"/>
+  <TextBlock Foreground="#424245" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="Tu clave de producto (solo quedan los 5 últimos caracteres), tu código SafeTech, tu nombre de usuario de Windows, el nombre del computador y cualquier correo electrónico."/>
+  <TextBlock Foreground="#6E6E73" FontSize="15" TextWrapping="Wrap" Text="No incluye tus documentos, fotos ni contraseñas. El archivo queda en tu Escritorio y solo se envía si tú lo mandas."/>
 </StackPanel>
 '@
     $c = Show-StDialog -Kind 'info' -Kicker 'Informe para soporte' -Title '¿Qué lleva el informe?' -Message '' -Extra $panel -Buttons @('Cancelar', 'Crear el informe') -Primary 'Crear el informe' -Width 700
@@ -4308,10 +4283,10 @@ function Show-StManualActivation {
     $panel = New-Object System.Windows.Controls.StackPanel
     $groups = Format-StDigitGroups -Digits $St.Act.Iid -Size 7
     $iidBox = New-StXamlElement @"
-<Border CornerRadius="14" Background="#0C1626" BorderBrush="#2A3C57" BorderThickness="1" Padding="16,12">
+<Border CornerRadius="14" Background="#F5F5F7" BorderBrush="#E5E5EA" BorderThickness="1" Padding="16,12">
   <StackPanel>
-    <TextBlock Text="1. Tu ID de instalación" Foreground="#F8FAFC" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
-    <TextBox x:Name="Iid" IsReadOnly="True" Background="#00000000" BorderThickness="0" Foreground="#F8FAFC" FontFamily="Consolas" FontSize="15.5" TextWrapping="Wrap"/>
+    <TextBlock Text="1. Tu ID de instalación" Foreground="#1D1D1F" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+    <TextBox x:Name="Iid" IsReadOnly="True" Background="#00000000" BorderThickness="0" Foreground="#1D1D1F" FontFamily="Consolas" FontSize="15.5" TextWrapping="Wrap"/>
   </StackPanel>
 </Border>
 "@
@@ -4381,16 +4356,16 @@ function Complete-StActivation {
 function Set-StProgStamp {
     param([string]$Text, [ValidateSet('pending', 'done')][string]$Kind = 'pending', [switch]$Animate)
     $conv = New-Object System.Windows.Media.BrushConverter
-    $St.UI.TxtProgStamp.Text = $Text
-    $c = $(if ($Kind -eq 'done') { @('#34D399', '#34D399') } else { @('#F59E0B', '#FCD34D') })
-    $St.UI.ProgStamp.BorderBrush = $conv.ConvertFromString($c[0])
+    $St.UI.TxtProgStamp.Text = (Get-Culture).TextInfo.ToTitleCase($Text.ToLower())
+    $c = $(if ($Kind -eq 'done') { @('#E3F4E7', '#1D7A3A') } else { @('#FFF4E0', '#A34E00') })
+    $St.UI.ProgStamp.Background = $conv.ConvertFromString($c[0])
     $St.UI.TxtProgStamp.Foreground = $conv.ConvertFromString($c[1])
     Set-StStub -Label $St.UI.TxtProgStubLabel -Year $St.UI.TxtProgStubYear -Product $St.Product
     if (-not $Animate -or $St.NoAnim) { return }
-    $ease = New-Object System.Windows.Media.Animation.BackEase; $ease.EasingMode = 'EaseOut'; $ease.Amplitude = 0.35
+    $ease = New-Object System.Windows.Media.Animation.BackEase; $ease.EasingMode = 'EaseOut'; $ease.Amplitude = 0.2
     $dur = [System.Windows.Duration]::new([TimeSpan]::FromMilliseconds(300))
     foreach ($prop in @([System.Windows.Media.ScaleTransform]::ScaleXProperty, [System.Windows.Media.ScaleTransform]::ScaleYProperty)) {
-        $a = [System.Windows.Media.Animation.DoubleAnimation]::new([double]1.7, [double]1, $dur); $a.EasingFunction = $ease
+        $a = [System.Windows.Media.Animation.DoubleAnimation]::new([double]1.12, [double]1, $dur); $a.EasingFunction = $ease
         $St.UI.ProgStampScale.BeginAnimation($prop, $a)
     }
 }
@@ -4398,7 +4373,7 @@ function Set-StProgStamp {
 function Show-StDonePage {
     param([string]$Stamp)
     Set-StStub -Label $St.UI.TxtDoneStubLabel -Year $St.UI.TxtDoneStubYear -Product $St.Product
-    $St.UI.TxtDoneStamp.Text = $Stamp
+    $St.UI.TxtDoneStamp.Text = (Get-Culture).TextInfo.ToTitleCase($Stamp.ToLower())
     $St.UI.DoneNote.Visibility = 'Visible'
     Show-StPage 'Done'
     Show-StWindowFront
@@ -4408,11 +4383,11 @@ function Show-StDonePage {
     if ($St.NoAnim) { return }
     # El sello cae sobre el comprobante.
     $St.UI.DoneStamp.Opacity = 0
-    $ease = New-Object System.Windows.Media.Animation.BackEase; $ease.EasingMode = 'EaseOut'; $ease.Amplitude = 0.35
+    $ease = New-Object System.Windows.Media.Animation.BackEase; $ease.EasingMode = 'EaseOut'; $ease.Amplitude = 0.2
     $dur = [System.Windows.Duration]::new([TimeSpan]::FromMilliseconds(320))
     $begin = [TimeSpan]::FromMilliseconds(260)
-    $sx = [System.Windows.Media.Animation.DoubleAnimation]::new([double]1.6, [double]1, $dur); $sx.EasingFunction = $ease; $sx.BeginTime = $begin
-    $sy = [System.Windows.Media.Animation.DoubleAnimation]::new([double]1.6, [double]1, $dur); $sy.EasingFunction = $ease; $sy.BeginTime = $begin
+    $sx = [System.Windows.Media.Animation.DoubleAnimation]::new([double]1.12, [double]1, $dur); $sx.EasingFunction = $ease; $sx.BeginTime = $begin
+    $sy = [System.Windows.Media.Animation.DoubleAnimation]::new([double]1.12, [double]1, $dur); $sy.EasingFunction = $ease; $sy.BeginTime = $begin
     $op = [System.Windows.Media.Animation.DoubleAnimation]::new([double]0, [double]1, [System.Windows.Duration]::new([TimeSpan]::FromMilliseconds(180))); $op.BeginTime = $begin
     $St.UI.DoneStampScale.BeginAnimation([System.Windows.Media.ScaleTransform]::ScaleXProperty, $sx)
     $St.UI.DoneStampScale.BeginAnimation([System.Windows.Media.ScaleTransform]::ScaleYProperty, $sy)
@@ -4428,10 +4403,10 @@ function Set-StDoneList {
         $row = New-StXamlElement @"
 <Grid Margin="0,5">
   <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Border Width="34" Height="34" CornerRadius="17" Background="#26059669">
-    <TextBlock x:Name="I" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" Foreground="#6EE7B7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+  <Border Width="34" Height="34" CornerRadius="17" Background="#E3F4E7">
+    <TextBlock x:Name="I" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" Foreground="#1D7A3A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
   </Border>
-  <TextBlock Grid.Column="1" x:Name="T" Foreground="#DBE5F1" FontSize="17" VerticalAlignment="Center" TextWrapping="Wrap"/>
+  <TextBlock Grid.Column="1" x:Name="T" Foreground="#424245" FontSize="17" VerticalAlignment="Center" TextWrapping="Wrap"/>
 </Grid>
 "@
         $row.FindName('I').Text = [string][char][Convert]::ToInt32($parts[0], 16)
@@ -4472,10 +4447,10 @@ function Show-StUninstallConfirm {
     }
     $panel = New-StXamlElement @'
 <StackPanel Margin="0,4,0,0">
-  <TextBlock Foreground="#DBE5F1" FontSize="17" FontWeight="SemiBold" Text="Se borra:"/>
-  <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="Word, Excel, PowerPoint, Outlook y todos los programas de Office (cualquier versión), sus licencias y claves, las cuentas conectadas a Office, las carpetas, tareas y registros que quedan, y los restos de activadores no oficiales (KMS, Ohook, KMSpico), si los hay."/>
-  <TextBlock Foreground="#6EE7B7" FontSize="17" FontWeight="SemiBold" Text="No se toca:"/>
-  <TextBlock Foreground="#C9D5E3" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,0" Text="Tus documentos, fotos y correos guardados, ni tus firmas, plantillas y diccionario de Office. Tampoco OneDrive ni Teams."/>
+  <TextBlock Foreground="#424245" FontSize="17" FontWeight="SemiBold" Text="Se borra:"/>
+  <TextBlock Foreground="#424245" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,10" Text="Word, Excel, PowerPoint, Outlook y todos los programas de Office (cualquier versión), sus licencias y claves, las cuentas conectadas a Office, las carpetas, tareas y registros que quedan, y los restos de activadores no oficiales (KMS, Ohook, KMSpico), si los hay."/>
+  <TextBlock Foreground="#1D7A3A" FontSize="17" FontWeight="SemiBold" Text="No se toca:"/>
+  <TextBlock Foreground="#424245" FontSize="16" TextWrapping="Wrap" Margin="0,4,0,0" Text="Tus documentos, fotos y correos guardados, ni tus firmas, plantillas y diccionario de Office. Tampoco OneDrive ni Teams."/>
 </StackPanel>
 '@
     Invoke-StCue 'desinstalar'
@@ -4643,18 +4618,18 @@ function Initialize-StTutorialNav {
     <ControlTemplate TargetType="Button">
       <Border x:Name="Bd" CornerRadius="12" Padding="10,5" MinHeight="42" Background="{TemplateBinding Background}" BorderBrush="#00000000" BorderThickness="2"><ContentPresenter VerticalAlignment="Center"/></Border>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#17243A"/></Trigger>
-        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#FCD34D"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#FFFFFF"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#A34E00"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate>
   </Button.Template>
   <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Grid Width="28" Height="28">
-      <Ellipse x:Name="Dot" Stroke="#8FA3BE" StrokeThickness="2"/>
-      <TextBlock x:Name="Num" Text="$i" FontSize="13" FontWeight="Bold" Foreground="#AEBDD0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Ellipse x:Name="Dot" Stroke="#86868B" StrokeThickness="2"/>
+      <TextBlock x:Name="Num" Text="$i" FontSize="13" FontWeight="Bold" Foreground="#6E6E73" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
-    <TextBlock Grid.Column="1" x:Name="Lbl" Foreground="#AEBDD0" FontSize="16" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    <TextBlock Grid.Column="1" x:Name="Lbl" Foreground="#6E6E73" FontSize="16" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
   </Grid>
 </Button>
 "@
@@ -4761,13 +4736,13 @@ function Set-StTutorialStep {
         $text = $line.TrimStart('!')
         if ($must) {
             $row = New-StXamlElement @"
-<Border CornerRadius="14" Background="#20304A" BorderBrush="#405776" BorderThickness="1.5" Padding="14,12" Margin="0,0,0,12">
+<Border CornerRadius="14" Background="#E8E8ED" BorderBrush="#D2D2D7" BorderThickness="1.5" Padding="14,12" Margin="0,0,0,12">
   <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <Border Width="28" Height="28" CornerRadius="14" Background="#DC2626" VerticalAlignment="Top">
+    <Border Width="28" Height="28" CornerRadius="14" Background="#1D1D1F" VerticalAlignment="Top">
       <TextBlock Text="&#xE72A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
-    <TextBlock Grid.Column="1" x:Name="T" Foreground="#F8FAFC" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="26" Margin="0,1,0,0"/>
+    <TextBlock Grid.Column="1" x:Name="T" Foreground="#1D1D1F" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="26" Margin="0,1,0,0"/>
   </Grid>
 </Border>
 "@
@@ -4775,8 +4750,8 @@ function Set-StTutorialStep {
             $row = New-StXamlElement @"
 <Grid Margin="0,0,0,12">
   <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Ellipse Width="8" Height="8" Fill="#AEBDD0" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="4,10,0,0"/>
-  <TextBlock Grid.Column="1" x:Name="T" Foreground="#DBE5F1" FontSize="17" TextWrapping="Wrap" LineHeight="26"/>
+  <Ellipse Width="8" Height="8" Fill="#6E6E73" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="4,10,0,0"/>
+  <TextBlock Grid.Column="1" x:Name="T" Foreground="#424245" FontSize="17" TextWrapping="Wrap" LineHeight="26"/>
 </Grid>
 "@
         }
@@ -4791,9 +4766,9 @@ function Set-StTutorialStep {
         $noteText = 'Respondiste que no te apareció: **está todo bien**. Presiona «Siguiente» para continuar en Word.'
     }
     $noteMap = @{
-        info     = @('#17243A', '#405776', '#AEBDD0', [char]0xE946, '', '1.5')
-        warn     = @('#1AF59E0B', '#80F59E0B', '#FCD34D', [char]0xE7BA, 'Importante: ', '1.5')
-        critical = @('#26F59E0B', '#F59E0B', '#FCD34D', [char]0xE7BA, 'Muy importante: ', '2.5')
+        info     = @('#FFFFFF', '#D2D2D7', '#6E6E73', [char]0xE946, '', '1.5')
+        warn     = @('#FFF8EC', '#F5D19A', '#A34E00', [char]0xE7BA, 'Importante: ', '1.5')
+        critical = @('#FFF4E0', '#E08600', '#A34E00', [char]0xE7BA, 'Muy importante: ', '2.5')
     }[$noteKind]
     Set-StRichText -Target $ui.TxtTutNote -Text $(if ($noteMap[4]) { '**' + $noteMap[4] + '**' + $noteText } else { $noteText })
     $ui.TutNote.Background = $conv.ConvertFromString($noteMap[0])
@@ -4802,7 +4777,7 @@ function Set-StTutorialStep {
     $ui.TutNoteIcon.Foreground = $conv.ConvertFromString($noteMap[2])
     $ui.TutNoteIcon.Text = [string]$noteMap[3]
     $ui.TxtTutNoteLabel.Visibility = 'Collapsed'
-    $ui.TxtTutNote.Foreground = $conv.ConvertFromString($(if ($noteKind -eq 'info') { '#DBE5F1' } else { '#F8FAFC' }))
+    $ui.TxtTutNote.Foreground = $conv.ConvertFromString($(if ($noteKind -eq 'info') { '#424245' } else { '#1D1D1F' }))
     # El aviso crítico va antes de los botones (se lee antes de confirmar); los consejos, después.
     [void]$ui.TutContent.Children.Remove($ui.TutNote)
     $pos = $ui.TutContent.Children.IndexOf($ui.StackTutActions)
@@ -4855,26 +4830,26 @@ function Set-StTutorialStep {
         $r = $St.TutRows[$i]
         $dot = $r.FindName('Dot'); $num = $r.FindName('Num'); $lbl = $r.FindName('Lbl')
         if ($i -eq $Index) {
-            $r.Background = $conv.ConvertFromString('#20304A')
-            $dot.Fill = $St.Window.FindResource('RedGrad'); $dot.Stroke = $conv.ConvertFromString('#DC2626')
+            $r.Background = $conv.ConvertFromString('#E8E8ED')
+            $dot.Fill = $St.Window.FindResource('Ink'); $dot.Stroke = $conv.ConvertFromString('#1D1D1F')
             $num.Foreground = $conv.ConvertFromString('#FFFFFF'); $num.Text = [string]($i + 1); $num.FontFamily = 'Segoe UI'
-            $lbl.Foreground = $conv.ConvertFromString('#F8FAFC'); $lbl.FontWeight = 'Bold'
+            $lbl.Foreground = $conv.ConvertFromString('#1D1D1F'); $lbl.FontWeight = 'Bold'
         } elseif ($i -lt $Index) {
             $r.Background = $conv.ConvertFromString('#00000000')
-            $dot.Fill = $conv.ConvertFromString('#059669'); $dot.Stroke = $conv.ConvertFromString('#059669')
+            $dot.Fill = $conv.ConvertFromString('#248A3D'); $dot.Stroke = $conv.ConvertFromString('#248A3D')
             $num.Foreground = $conv.ConvertFromString('#FFFFFF'); $num.Text = [string][char]0xE73E; $num.FontFamily = 'Segoe Fluent Icons, Segoe MDL2 Assets'
-            $lbl.Foreground = $conv.ConvertFromString('#DBE5F1'); $lbl.FontWeight = 'Normal'
+            $lbl.Foreground = $conv.ConvertFromString('#424245'); $lbl.FontWeight = 'Normal'
         } else {
             $r.Background = $conv.ConvertFromString('#00000000')
-            $dot.Fill = $conv.ConvertFromString('#00000000'); $dot.Stroke = $conv.ConvertFromString('#8FA3BE')
-            $num.Foreground = $conv.ConvertFromString('#AEBDD0'); $num.Text = [string]($i + 1); $num.FontFamily = 'Segoe UI'
-            $lbl.Foreground = $conv.ConvertFromString('#AEBDD0'); $lbl.FontWeight = 'Normal'
-            if (Test-StTutorialBlocked $i) { $lbl.Foreground = $conv.ConvertFromString('#8FA3BE') }
+            $dot.Fill = $conv.ConvertFromString('#00000000'); $dot.Stroke = $conv.ConvertFromString('#86868B')
+            $num.Foreground = $conv.ConvertFromString('#6E6E73'); $num.Text = [string]($i + 1); $num.FontFamily = 'Segoe UI'
+            $lbl.Foreground = $conv.ConvertFromString('#6E6E73'); $lbl.FontWeight = 'Normal'
+            if (Test-StTutorialBlocked $i) { $lbl.Foreground = $conv.ConvertFromString('#86868B') }
         }
         if ($i -ne $Index -and (Test-StAuthSkipped $i)) {
-            $dot.Fill = $conv.ConvertFromString('#00000000'); $dot.Stroke = $conv.ConvertFromString('#2A3C57')
-            $num.Foreground = $conv.ConvertFromString('#8FA3BE'); $num.Text = [string][char]0xE738; $num.FontFamily = 'Segoe Fluent Icons, Segoe MDL2 Assets'
-            $lbl.Foreground = $conv.ConvertFromString('#8FA3BE'); $lbl.FontWeight = 'Normal'
+            $dot.Fill = $conv.ConvertFromString('#00000000'); $dot.Stroke = $conv.ConvertFromString('#E5E5EA')
+            $num.Foreground = $conv.ConvertFromString('#86868B'); $num.Text = [string][char]0xE738; $num.FontFamily = 'Segoe Fluent Icons, Segoe MDL2 Assets'
+            $lbl.Foreground = $conv.ConvertFromString('#86868B'); $lbl.FontWeight = 'Normal'
             $lbl.Text = $StTutorial[$i].Short
             $r.ToolTip = 'No hizo falta en tu cuenta'
         } else {
