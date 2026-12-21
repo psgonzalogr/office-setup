@@ -13,12 +13,12 @@ jobs:
           $t = irm https://stch.cl/office
           Write-Host "Largo: $($t.Length) caracteres"
           Write-Host ($t.Substring(0,200))
-          if ($t -notmatch "Version\s*=\s*'1\.9\.0'") { throw 'No llegó la versión 1.9.0' }
-          if ($t -notmatch 'Instalación') { throw 'Acentos mal decodificados' }
+          if ($t -notmatch "Version\s*=\s*'1\.9\.0'") { throw 'No llego la version 1.9.0' }
+          if (-not $t.Contains('Instalaci' + [char]0xF3 + 'n')) { throw 'Acentos mal decodificados' }
           $errors = $null
           [void][System.Management.Automation.Language.Parser]::ParseInput($t, [ref]$null, [ref]$errors)
           if ($errors) { $errors | Format-List; throw 'El script descargado no se puede leer' }
-          Write-Host 'Comando corto OK: descarga la versión 1.9.0 con acentos correctos.'
+          Write-Host 'Comando corto OK: version 1.9.0 con acentos correctos.'
       - name: Autoprueba con el comando (selftest)
         shell: powershell
         run: |
@@ -27,4 +27,4 @@ jobs:
           irm https://stch.cl/office | iex
           $n = @(Get-ChildItem capturas -Filter *.png).Count
           Write-Host "Capturas: $n"
-          if ($n -lt 11) { throw 'La app no abrió completa desde el comando' }
+          if ($n -lt 11) { throw 'La app no abrio completa desde el comando' }
